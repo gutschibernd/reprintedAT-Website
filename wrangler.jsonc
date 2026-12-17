@@ -1,0 +1,14 @@
+// Konfiguration für den Cloudflare Worker, der die reprinted-Website ausliefert.
+// Reine statische Seite: kein Worker-Code, Cloudflare liefert den Ordner public/ aus.
+{
+  "name": "reprinted-website",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  // Keine *.workers.dev-Vorschau-URLs öffentlich, nur die eigene Domain.
+  "preview_urls": false,
+  "observability": { "enabled": false }
+}
