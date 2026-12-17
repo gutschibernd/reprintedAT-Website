@@ -347,32 +347,42 @@ function sende(art, fd) {
     });
 }
 
-function init() {
-  /* Ansichten */
-  var views = $$('[data-view]'), base = document.title;
-  function show(first) {
-    var h = (location.hash || '#start').slice(1), v = views.filter(function (x) { return x.id === 'v-' + h; })[0];
-    if (!v) { if (!first && document.getElementById(h)) return; v = views[0]; h = 'start'; }
-    views.forEach(function (x) { x.hidden = x !== v; });
-    document.body.dataset.at = h;
-    $$('a[href^="#"]').forEach(function (a) { if (a.getAttribute('href') === '#' + h) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    var t = v.dataset.title; document.title = t ? t + ' · ' + base : base;
-    window.scrollTo(0, 0);
-    if (konfigs[h] && pending) { konfigs[h].take(pending); pending = null; }
-    $$('canvas', v).forEach(function (c) { c.dispatchEvent(new Event('rp-show')); });
+/* Datei zwischen Seiten mitnehmen: IndexedDB speichert File-Objekte direkt, nur für diese Sitzung gedacht */
+var mitnahme = (function () {
+  function db(cb) {
+    try { var r = indexedDB.open('rp-mitnahme', 1); r.onupgradeneeded = function () { r.result.createObjectStore('f'); }; r.onsuccess = function () { cb(r.result); }; r.onerror = function () { cb(null); }; } catch (e) { cb(null); }
   }
-  if (views.length) { document.documentElement.classList.add('js'); window.addEventListener('hashchange', function () { show(false); }); }
+  return {
+    ablegen: function (f, fertig) { db(function (d) { if (!d) return fertig(); try { var tx = d.transaction('f', 'readwrite'); tx.objectStore('f').put({ f: f, t: Date.now() }, 'datei'); tx.oncomplete = fertig; tx.onerror = fertig; } catch (e) { fertig(); } }); },
+    holen: function (cb) { db(function (d) { if (!d) return cb(null); try { var tx = d.transaction('f', 'readwrite'), st = tx.objectStore('f'), g = st.get('datei'); g.onsuccess = function () { var v = g.result; st.delete('datei'); cb(v && Date.now() - v.t < 600000 ? v.f : null); }; g.onerror = function () { cb(null); }; } catch (e) { cb(null); } }); }
+  };
+})();
+
+function init() {
+  /* Alte Links mit #druck usw. auf die neuen Seiten umleiten */
+  var ALT = { druck: '/3d-druck/', silikon: '/silikonteile/', design: '/konstruktion/', kontakt: '/kontakt/', impressum: '/impressum/', datenschutz: '/datenschutz/' };
+  var h0 = (location.hash || '').slice(1);
+  if (location.pathname === '/' && ALT[h0]) { location.replace(ALT[h0]); return; }
+  document.documentElement.classList.add('js');
   $$('[data-konfig]').forEach(function (r) { konfigs[r.dataset.konfig] = new Konfig(r); });
-  if (views.length) show(true);
-  /* Datei mitnehmen: von der Startseite oder zwischen Druck und Silikon */
-  $$('[data-carry]').forEach(function (a) { a.addEventListener('click', function () { var k = $('[data-konfig]', a.closest('[data-view]') || document); if (k && konfigs[k.dataset.konfig]) pending = konfigs[k.dataset.konfig].file(); }); });
+  /* Datei von einer Seite zur nächsten mitnehmen (Startseite, Druck, Silikon) */
+  var keys = Object.keys(konfigs);
+  if (keys.length) mitnahme.holen(function (f) { if (f) konfigs[keys[0]].take(f); });
+  function weiter(f, url) { mitnahme.ablegen(f, function () { location.href = url; }); }
+  $$('[data-carry]').forEach(function (a) { a.addEventListener('click', function (e) {
+    var k = keys.length ? konfigs[keys[0]].file() : null;
+    if (k) { e.preventDefault(); weiter(k, a.getAttribute('href')); }
+  }); });
+  var ZIELE = { druck: '/3d-druck/', silikon: '/silikonteile/' };
   $$('[data-startdrop]').forEach(function (z) {
-    var inp = $('input[type=file]', z), go = function (f) { pending = f; location.hash = '#' + (z.dataset.startdrop || 'druck'); };
+    var inp = $('input[type=file]', z), go = function (f) { weiter(f, ZIELE[z.dataset.startdrop] || '/3d-druck/'); };
     if (inp) inp.addEventListener('change', function () { if (inp.files[0]) go(inp.files[0]); });
     ['dragenter', 'dragover'].forEach(function (ev) { z.addEventListener(ev, function (e) { e.preventDefault(); z.classList.add('is-over'); }); });
     ['dragleave', 'drop'].forEach(function (ev) { z.addEventListener(ev, function (e) { e.preventDefault(); z.classList.remove('is-over'); }); });
     z.addEventListener('drop', function (e) { var f = e.dataTransfer && e.dataTransfer.files[0]; if (f) go(f); });
   });
+  /* Thema aus einem Dialog ins Kontaktformular übernehmen */
+  try { var th = sessionStorage.getItem('rp-thema'), sel = document.getElementById('kontakt-thema'); if (th && sel) { sel.value = th; sessionStorage.removeItem('rp-thema'); } } catch (e) {}
   /* Dialoge für die Leistungen in Vorbereitung */
   $$('[data-dialog]').forEach(function (b) { b.addEventListener('click', function () { var d = document.getElementById(b.dataset.dialog); if (d && d.showModal) d.showModal(); else if (d) d.setAttribute('open', ''); }); });
   $$('dialog').forEach(function (d) {
@@ -396,7 +406,7 @@ function init() {
   }); });
   /* Formular zurücksetzen, Dialog führt zum Kontaktformular */
   $$('[data-again]').forEach(function (b) { b.addEventListener('click', function () { var d = b.closest('.a-done'), f = d && $('form', d.parentNode); if (f) { f.reset(); f.classList.remove('is-done'); d.hidden = true; } }); });
-  $$('[data-goto]').forEach(function (b) { b.addEventListener('click', function () { var d = b.closest('dialog'); if (d) d.close(); var t = document.getElementById('kontakt-thema'); if (t && b.dataset.goto) t.value = b.dataset.goto; location.hash = '#kontakt'; }); });
+  $$('[data-goto]').forEach(function (b) { b.addEventListener('click', function () { var d = b.closest('dialog'); if (d) d.close(); var t = document.getElementById('kontakt-thema'); if (t && b.dataset.goto) { t.value = b.dataset.goto; t.focus(); return; } try { sessionStorage.setItem('rp-thema', b.dataset.goto || ''); } catch (e) {} location.href = '/kontakt/'; }); });
   /* Menü am Telefon */
   $$('[data-menu]').forEach(function (b) { b.addEventListener('click', function () { var o = document.body.classList.toggle('menu-open'); b.setAttribute('aria-expanded', o ? 'true' : 'false'); }); });
   document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('nav a')) document.body.classList.remove('menu-open'); });

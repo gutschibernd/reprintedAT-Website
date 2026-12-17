@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="de" data-mail="reprintedAT@proton.me">
+<head>
+<meta charset="utf-8">
+<title>Konstruktion nach Foto, Skizze oder altem Teil | design by reprinted</title>
+<meta name="description" content="Aus Foto, Skizze oder dem alten Teil wird eine STEP- und STL-Datei. Auf Wunsch gleich gedruckt oder in Silikon gegossen. Fixpreis vorab, Angebot in 48 Stunden.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://reprinted.at/konstruktion/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="reprinted">
+<meta property="og:locale" content="de_AT">
+<meta property="og:url" content="https://reprinted.at/konstruktion/">
+<meta property="og:title" content="Konstruktion nach Foto, Skizze oder altem Teil | design by reprinted">
+<meta property="og:description" content="Aus Foto, Skizze oder dem alten Teil wird eine STEP- und STL-Datei. Auf Wunsch gleich gedruckt oder in Silikon gegossen. Fixpreis vorab, Angebot in 48 Stunden.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://reprinted.at/#firma",
+      "name": "reprinted",
+      "url": "https://reprinted.at/"
+    },
+    {
+      "@type": "Service",
+      "@id": "https://reprinted.at/konstruktion/#service",
+      "name": "CAD-Konstruktion nach Foto, Skizze oder Musterteil (design by reprinted)",
+      "serviceType": "CAD-Konstruktion und Reverse Engineering von Ersatzteilen",
+      "description": "Aus Skizze, Foto, Maßen oder dem alten Teil entsteht eine STEP- und STL-Datei, auf Wunsch mit Zeichnung als PDF und gleich anschließender Fertigung im 3D-Druck oder Silikonguss. Fixpreis im Angebot, die Datei gehört dem Kunden.",
+      "url": "https://reprinted.at/konstruktion/",
+      "provider": {
+        "@id": "https://reprinted.at/#firma"
+      },
+      "areaServed": "AT"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "reprinted",
+          "item": "https://reprinted.at/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Konstruktion nach Foto, Skizze oder altem Teil",
+          "item": "https://reprinted.at/konstruktion/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/base.css">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body data-at="konstruktion">
+<header class="top">
+  <a class="logo" href="/" aria-label="reprinted, zur Startseite"><svg viewBox="0 0 28 24" aria-hidden="true"><rect x="0" y="0" width="15" height="4.5" rx="2.25" fill="#d6001c"/><rect x="0" y="6.5" width="24" height="4.5" rx="2.25" fill="currentColor"/><rect x="3" y="13" width="25" height="4.5" rx="2.25" fill="currentColor"/><rect x="1" y="19.5" width="26" height="4.5" rx="2.25" fill="currentColor"/></svg>reprinted</a>
+  <button class="menu-btn" type="button" data-menu aria-expanded="false">Menü</button>
+  <nav aria-label="Hauptmenü"><a href="/3d-druck/">3Dprinting</a><a href="/silikonteile/">silicon</a><a href="/konstruktion/" aria-current="page">design</a><a href="/kontakt/">Kontakt</a><a class="btn" href="/3d-druck/">Richtpreis berechnen</a></nav>
+</header>
+<main id="main">
+<section class="svc" id="v-design">
+  <div class="svc-head wrap"><h1>design<span> by reprinted</span><small class="h1-de">Konstruktion nach Foto, Skizze oder altem Teil</small></h1>
+    <p class="lead">Aus Skizze, Foto oder altem Teil wird ein 3D-Modell. Auf Wunsch fertigen wir das Teil gleich danach, gedruckt oder in Silikon gegossen.</p></div>
+  <div class="wrap">
+    <div class="konfig anfrage">
+      <div class="k-stage k-note"><p class="k-title">Was wir brauchen</p><ul><li>wofür das Teil ist</li><li>ein Foto, eine Skizze oder Maße</li><li>wenn vorhanden: das alte Teil per Post</li></ul></div>
+      <div>
+      <form class="k-form" id="design-form" data-anfrage action="/api/anfrage" method="post" enctype="multipart/form-data"><div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <input type="hidden" name="service" value="design">
+        <div class="field"><label for="design-text">Beschreibung</label><textarea id="design-text" name="text" required></textarea></div>
+        <div class="field"><label for="design-danach">Danach fertigen?</label><select id="design-danach" name="thema"><option>Ja, als 3D-Druck</option><option>Ja, in Silikon gegossen</option><option>Nein, nur die Datei</option><option>Weiß ich noch nicht, bitte beraten</option></select></div>
+        <div class="field"><label for="design-datei">Foto, Skizze oder Zeichnung</label><input id="design-datei" name="datei" type="file" accept="image/*,.pdf,.dxf,.step,.stp,.stl"></div>
+        <div class="row2">
+          <div class="field"><label for="design-name">Name</label><input id="design-name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="design-email">E-Mail</label><input id="design-email" name="email" type="email" autocomplete="email" required></div>
+        </div>
+        <div class="k-send"><button class="btn" type="submit">Anfrage stellen</button>
+          <p class="small">Angebot binnen 48 Stunden. <a href="/datenschutz/">Datenschutz</a></p></div>
+      </form>
+      <div class="a-done" tabindex="-1" role="status" hidden><h3>Danke!</h3><p>Ihre Anfrage ist bei uns angekommen.</p><button type="button" class="btn quiet" data-again>Weitere Anfrage</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="svc-info wrap"><h2>Was Sie bekommen</h2>
+    <table class="facts"><tbody><tr><th scope="row">Ergebnis</th><td>STEP-Datei und STL für den Druck</td></tr><tr><th scope="row">Zeichnung</th><td>als PDF, wenn Sie eine brauchen</td></tr><tr><th scope="row">Preis</th><td>Fixpreis im Angebot, vor Beginn der Arbeit</td></tr><tr><th scope="row">Rechte</th><td>Die Datei gehört Ihnen</td></tr><tr><th scope="row">Fertigung</th><td>auf Wunsch gleich bei uns</td></tr></tbody></table>
+  </div>
+  <div class="faq wrap"><h2>Häufige Fragen</h2>
+    <details><summary>Was brauchen Sie von mir?</summary><p>Wofür das Teil ist, ein Foto mit Lineal oder Maßband daneben, eine Skizze oder die wichtigsten Maße. Wenn Sie das alte Teil haben, schicken Sie es per Post, dann messen wir es selbst aus.</p></details>
+    <details><summary>Was bekomme ich?</summary><p>Eine STEP-Datei, die sich in jedem CAD-Programm weiter bearbeiten lässt, und eine STL-Datei für den Druck. Auf Wunsch eine Zeichnung als PDF. Die Dateien gehören Ihnen.</p></details>
+    <details><summary>Kann ich das Teil gleich fertigen lassen?</summary><p>Ja. Wählen Sie im Formular, ob danach gedruckt oder gegossen werden soll. Sie bekommen ein Angebot für Konstruktion und Fertigung zusammen.</p></details>
+    <details><summary>Was kostet eine Konstruktion?</summary><p>Das hängt vom Teil ab. Sie bekommen binnen 48 Stunden einen Fixpreis, bevor wir anfangen.</p></details>
+    <details><summary>Geht das auch für Ersatzteile, die es nicht mehr zu kaufen gibt?</summary><p>Ja, das ist der häufigste Fall: Drehknöpfe, Griffe, Clips, Abdeckungen und Halter, bei denen der Hersteller nichts mehr liefert.</p></details>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <nav class="foot-grid wrap" aria-label="Fußzeile">
+    <div class="f-col"><a href="/3d-druck/">3Dprinting</a><a href="/silikonteile/">silicon</a><a href="/konstruktion/" aria-current="page">design</a></div>
+    <div class="f-col"><button type="button" data-dialog="d-reconstruction">reconstruction</button><button type="button" data-dialog="d-spareparts">spareparts</button><button type="button" data-dialog="d-oldtimer">oldtimer parts</button></div>
+    <div class="f-col"><a href="/kontakt/">Kontakt</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></div>
+  </nav>
+  <p class="monument" aria-hidden="true">reprinted</p>
+</footer>
+<dialog id="d-reconstruction" aria-labelledby="d-reconstruction-t"><h2 id="d-reconstruction-t">reconstruction by reprinted</h2><div class="d-body"><p>Sie legen das Teil auf ein A4-Blatt mit Messmarken und fotografieren es von mehreren Seiten. Unsere Software misst es aus und baut daraus eine STEP-Datei, in der sich jedes Maß ändern lässt.</p><p>Kommt bald.</p></div>
+  <p class="d-act"><button type="button" class="btn" data-goto="reconstruction">Interesse melden</button><button type="button" class="textbtn" data-close>Schließen</button></p></dialog>
+<dialog id="d-spareparts" aria-labelledby="d-spareparts-t"><h2 id="d-spareparts-t">spareparts by reprinted</h2><div class="d-body"><p>Ein Katalog von Teilen, die es nicht mehr zu kaufen gibt: der Drehknopf am Herd, der Griff der Küchenschublade, der Clip am Staubsauger.</p><p>Kommt bald.</p></div>
+  <p class="d-act"><button type="button" class="btn" data-goto="spareparts">Interesse melden</button><button type="button" class="textbtn" data-close>Schließen</button></p></dialog>
+<dialog id="d-oldtimer" aria-labelledby="d-oldtimer-t"><h2 id="d-oldtimer-t">oldtimer parts by reprinted</h2><div class="d-body"><p>Dichtungen, Tüllen, Schalterknöpfe und Blenden, die kein Hersteller mehr liefert. Nachgefertigt nach Musterteil oder Originalmaßen.</p><p>Kommt bald.</p></div>
+  <p class="d-act"><button type="button" class="btn" data-goto="oldtimer parts">Interesse melden</button><button type="button" class="textbtn" data-close>Schließen</button></p></dialog>
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="de" data-mail="reprintedAT@proton.me">
+<head>
+<meta charset="utf-8">
+<title>{TITEL}</title>
+<meta name="description" content="{BESCHREIBUNG}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://reprinted.at{PFAD}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="reprinted">
+<meta property="og:locale" content="de_AT">
+<meta property="og:url" content="https://reprinted.at{PFAD}">
+<meta property="og:title" content="{OGTITEL}">
+<meta property="og:description" content="{BESCHREIBUNG}">
+<script type="application/ld+json">
+{SCHEMA}
+</script>
+<link rel="stylesheet" href="/base.css">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body data-at="{SEITE}">
+<header class="top">
+  <a class="logo" href="/" aria-label="reprinted, zur Startseite"><svg viewBox="0 0 28 24" aria-hidden="true"><rect x="0" y="0" width="15" height="4.5" rx="2.25" fill="#d6001c"/><rect x="0" y="6.5" width="24" height="4.5" rx="2.25" fill="currentColor"/><rect x="3" y="13" width="25" height="4.5" rx="2.25" fill="currentColor"/><rect x="1" y="19.5" width="26" height="4.5" rx="2.25" fill="currentColor"/></svg>reprinted</a>
+  <button class="menu-btn" type="button" data-menu aria-expanded="false">Menü</button>
+  <nav aria-label="Hauptmenü"><a href="/3d-druck/">3Dprinting</a><a href="/silikonteile/">silicon</a><a href="/konstruktion/">design</a><a href="/kontakt/">Kontakt</a><a class="btn" href="/3d-druck/">Richtpreis berechnen</a></nav>
+</header>
+<main id="main">
+{INHALT}
+</main>
+<footer class="foot">
+  <nav class="foot-grid wrap" aria-label="Fußzeile">
+    <div class="f-col"><a href="/3d-druck/">3Dprinting</a><a href="/silikonteile/">silicon</a><a href="/konstruktion/">design</a></div>
+    <div class="f-col"><button type="button" data-dialog="d-reconstruction">reconstruction</button><button type="button" data-dialog="d-spareparts">spareparts</button><button type="button" data-dialog="d-oldtimer">oldtimer parts</button></div>
+    <div class="f-col"><a href="/kontakt/">Kontakt</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></div>
+  </nav>
+  <p class="monument" aria-hidden="true">reprinted</p>
+</footer>
+<dialog id="d-reconstruction" aria-labelledby="d-reconstruction-t"><h2 id="d-reconstruction-t">reconstruction by reprinted</h2><div class="d-body"><p>Sie legen das Teil auf ein A4-Blatt mit Messmarken und fotografieren es von mehreren Seiten. Unsere Software misst es aus und baut daraus eine STEP-Datei, in der sich jedes Maß ändern lässt.</p><p>Kommt bald.</p></div>
+  <p class="d-act"><button type="button" class="btn" data-goto="reconstruction">Interesse melden</button><button type="button" class="textbtn" data-close>Schließen</button></p></dialog>
+<dialog id="d-spareparts" aria-labelledby="d-spareparts-t"><h2 id="d-spareparts-t">spareparts by reprinted</h2><div class="d-body"><p>Ein Katalog von Teilen, die es nicht mehr zu kaufen gibt: der Drehknopf am Herd, der Griff der Küchenschublade, der Clip am Staubsauger.</p><p>Kommt bald.</p></div>
+  <p class="d-act"><button type="button" class="btn" data-goto="spareparts">Interesse melden</button><button type="button" class="textbtn" data-close>Schließen</button></p></dialog>
+<dialog id="d-oldtimer" aria-labelledby="d-oldtimer-t"><h2 id="d-oldtimer-t">oldtimer parts by reprinted</h2><div class="d-body"><p>Dichtungen, Tüllen, Schalterknöpfe und Blenden, die kein Hersteller mehr liefert. Nachgefertigt nach Musterteil oder Originalmaßen.</p><p>Kommt bald.</p></div>
+  <p class="d-act"><button type="button" class="btn" data-goto="oldtimer parts">Interesse melden</button><button type="button" class="textbtn" data-close>Schließen</button></p></dialog>
+<script src="/app.js"></script>
+</body>
+</html>
