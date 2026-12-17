@@ -1,0 +1,37 @@
+# reprinted
+
+> reprinted konstruiert und fertigt Teile ab einem Stück, in Villach (Kärnten, Österreich): CAD-Konstruktion nach Foto, Skizze oder altem Teil, 3D-Druck nach Datei und Silikonguss in gedruckten Formen. Die Services lassen sich kombinieren, etwa Konstruktion nach Foto und danach Druck oder Guss, mit einem Angebot für alles. Ab einem Stück, Richtpreis online, Angebot binnen 48 Stunden. Versand in Österreich und der EU, Abholung in Villach.
+
+Betreiber: Florian Dorighi und Bernd Gutschi GesbR, Villach. Kontakt: reprintedAT@proton.me. Website: https://reprinted.at/
+
+## Services
+
+- [3Dprinting by reprinted: 3D-Druck ab einem Stück](https://reprinted.at/3d-druck/): FDM bis 350 mm, größere Teile in Segmenten. PLA, PETG, ASA, TPU, weitere auf Anfrage. Schichthöhe 0,12 bis 0,28 mm. Dateien STL, STEP, OBJ, 3MF.
+- [silicon by reprinted: Silikonteile und Gießformen ab einem Stück](https://reprinted.at/silikonteile/): Silikonguss in 3D-gedruckten Formen, Shore A 20 bis 60, bis ca. 300 mm. Transluzent, schwarz, weiß oder eingefärbt. Die Form bleibt bei reprinted, Nachbestellungen kosten nur den Guss.
+- [design by reprinted: CAD-Konstruktion](https://reprinted.at/konstruktion/): Aus Skizze, Foto, Maßen oder Musterteil wird eine STEP- und STL-Datei, auf Wunsch mit Zeichnung als PDF. Fixpreis vor Beginn, die Datei gehört dem Kunden.
+
+## Typische Anfragen
+
+- Ersatzteil, das es nicht mehr gibt (Drehknopf am Herd, Griff der Küchenschublade, Clip am Staubsauger): Konstruktion nach dem alten Teil, dann 3D-Druck.
+- Gießformen aus Silikon für Schokolade, Fondant, Seife oder Kerzen nach eigener Zeichnung, ab einer Form.
+- Dichtungen, Tüllen, Puffer aus Silikon nach Muster oder Maß.
+- Halter, Gehäuse, Adapter aus PETG, ASA oder TPU.
+- Prototyp vor der Serie, danach Kleinserie aus derselben Datei.
+
+## Angekündigt
+
+- reconstruction by reprinted: Teil auf ein A4-Blatt mit Messmarken legen, fotografieren, editierbare STEP-Datei zurückbekommen.
+- spareparts by reprinted: Katalog nachgefertigter Ersatzteile, die es nicht mehr zu kaufen gibt.
+- oldtimer parts by reprinted: Kunststoff- und Gummiteile für klassische Fahrzeuge nach Musterteil.
+
+## Ablauf
+
+1. 3D-Datei hochladen, Richtpreis erscheint sofort (Berechnung im Browser, die Datei verlässt das Gerät nicht).
+2. Anfrage stellen.
+3. Angebot mit Fixpreis und Liefertermin binnen 48 Stunden.
+4. Fertigung nach Zusage, Versand per Post oder Abholung in Villach.
+
+## Seiten
+
+- [Kontakt](https://reprinted.at/kontakt/)
+- [Impressum](https://reprinted.at/impressum/)

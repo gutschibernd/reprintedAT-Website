@@ -1,13 +1,23 @@
 // Konfiguration für den Cloudflare Worker, der die reprinted-Website ausliefert.
-// Reine statische Seite: kein Worker-Code, Cloudflare liefert den Ordner public/ aus.
+// Cloudflare liefert den Ordner public/ direkt aus. Nur /api/* (Formulare) läuft durch src/worker.js.
 {
   "name": "reprinted-website",
+  "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./public",
     "not_found_handling": "404-page",
-    "html_handling": "auto-trailing-slash"
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": ["/api/*"]
   },
+  // E-Mail-Versand der Formulare, nur an das eigene Postfach erlaubt
+  "send_email": [
+    { "name": "EMAIL", "allowed_destination_addresses": ["reprintedat@proton.me"] }
+  ],
+  // Begrenzung: höchstens 5 Formulare pro Minute und IP-Adresse
+  "ratelimits": [
+    { "name": "LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }
+  ],
   // Nur die eigene Domain, keine öffentliche *.workers.dev-Adresse und keine Vorschau-URLs.
   "workers_dev": false,
   "preview_urls": false,

@@ -248,7 +248,7 @@ Viewer.prototype.draw = function () {
 /* ---------- Richtpreis ---------- */
 function preisDruck(s, f) {
   var P = PREIS.druck, mat = P.material[f.material] || P.material.pla, q = P.qualitaet[f.qualitaet] || P.qualitaet.standard;
-  var fill = (+f.fuellung || 20) / 100, n = Math.max(1, +f.stueck || 1);
+  var fill = (+f.fuellung || 15) / 100, n = Math.max(1, +f.stueck || 1);
   var shell = Math.min(s.vol, s.area * P.wand), cm3 = (shell + (s.vol - shell) * fill) / 1000;
   var stueck = cm3 * mat.dichte * mat.proGramm + cm3 / q.cm3h * P.maschineProStunde + P.proStueck;
   var gesamt = Math.max(P.mindest, P.ruesten + stueck * n);
@@ -310,54 +310,79 @@ function Konfig(root) {
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (!mesh) { say('Bitte zuerst eine 3D-Datei hochladen oder das Beispielteil laden.'); drop.scrollIntoView({ block: 'center' }); return; }
-    var f = values();
-    $('[data-zusammen]', root).textContent = mesh.name + ', ' + (f.stueck || 1) + ' Stück, ' + $('[data-preis]', root).textContent + '. Antwort an ' + f.email + '.';
-    root.classList.add('is-done'); $('.k-done', root).focus();
+    var f = values(), btn = $('button[type=submit]', form);
     var opt = function (n) { var el = form.querySelector('[name=' + n + ']:checked'); return el ? el.parentNode.querySelector('strong').textContent : f[n]; };
-    mailOut('Anfrage ' + (kind === 'silikon' ? 'silicon' : '3Dprinting') + ': ' + (file ? file.name : mesh.name), [
-      'Name: ' + f.name, 'E-Mail: ' + f.email, '',
-      'Datei: ' + (file ? file.name : mesh.name) + ' (' + $('[data-masse]', root).textContent + ')',
-      kind === 'silikon' ? 'Härte: ' + opt('haerte') : 'Werkstoff: ' + opt('material') + ', Schichthöhe: ' + opt('qualitaet') + ', Füllung: ' + opt('fuellung'),
-      'Farbe: ' + f.farbe, 'Stückzahl: ' + (f.stueck || 1), 'Richtpreis: ' + $('[data-preis]', root).textContent, '',
-      f.notiz ? 'Anmerkung: ' + f.notiz : '', '', 'Bitte die 3D-Datei an diese E-Mail anhängen.']);
+    var service = kind === 'silikon' ? 'silicon' : '3Dprinting', modell = (file ? file.name : mesh.name) + ' (' + $('[data-masse]', root).textContent + ')';
+    var fd = new FormData();
+    fd.append('service', service); fd.append('name', f.name || ''); fd.append('email', f.email || '');
+    fd.append('modell', modell); fd.append('richtpreis', $('[data-preis]', root).textContent);
+    if (kind === 'silikon') fd.append('haerte', opt('haerte'));
+    else { fd.append('material', opt('material')); fd.append('qualitaet', opt('qualitaet')); fd.append('fuellung', opt('fuellung') + ' (' + (f.fuellung || 15) + ' % Füllung)'); }
+    fd.append('farbe', f.farbe || ''); fd.append('stueck', f.stueck || 1); fd.append('notiz', f.notiz || ''); fd.append('website', f.website || '');
+    if (file) fd.append('datei', file, file.name);
+    btn.disabled = true; say('Wird gesendet …');
+    sende('anfrage', fd).then(function (r) {
+      btn.disabled = false;
+      if (!r.ok) { say(r.nachricht); return; }
+      say('');
+      $('[data-zusammen]', root).textContent = modell + ', ' + (f.stueck || 1) + ' Stück, ' + $('[data-preis]', root).textContent + '. Wir antworten binnen 48 Stunden an ' + f.email + '.';
+      $('[data-status]', root).textContent = 'Gesendet.';
+      root.classList.add('is-done'); $('.k-done', root).focus();
+    });
   });
   price();
 }
 
 
-/* Anfrage als E-Mail: öffnet das Mailprogramm mit fertigem Text, solange es keinen Server-Endpunkt gibt */
-function mailOut(subject, lines) {
-  var to = document.documentElement.dataset.mail;
-  if (!to) return;
-  var body = lines.filter(function (l) { return l != null && l !== ''; }).join('\n');
-  window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+/* Formular an den Worker schicken (/api/kontakt, /api/anfrage). Antwort: { ok, nachricht } */
+var T0 = Date.now();
+function sende(art, fd) {
+  fd.append('t', T0);
+  return fetch('/api/' + art, { method: 'POST', body: fd, headers: { Accept: 'application/json' } })
+    .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+    .catch(function () { return { ok: false }; })
+    .then(function (j) {
+      if (!j || !j.nachricht) j = { ok: false, nachricht: 'Senden hat nicht geklappt. Bitte schreiben Sie uns an ' + document.documentElement.dataset.mail + '.' };
+      return j;
+    });
 }
-function init() {
-  /* Ansichten */
-  var views = $$('[data-view]'), base = document.title;
-  function show(first) {
-    var h = (location.hash || '#start').slice(1), v = views.filter(function (x) { return x.id === 'v-' + h; })[0];
-    if (!v) { if (!first && document.getElementById(h)) return; v = views[0]; h = 'start'; }
-    views.forEach(function (x) { x.hidden = x !== v; });
-    document.body.dataset.at = h;
-    $$('a[href^="#"]').forEach(function (a) { if (a.getAttribute('href') === '#' + h) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    var t = v.dataset.title; document.title = t ? t + ' · ' + base : base;
-    window.scrollTo(0, 0);
-    if (konfigs[h] && pending) { konfigs[h].take(pending); pending = null; }
-    $$('canvas', v).forEach(function (c) { c.dispatchEvent(new Event('rp-show')); });
+
+/* Datei zwischen Seiten mitnehmen: IndexedDB speichert File-Objekte direkt, nur für diese Sitzung gedacht */
+var mitnahme = (function () {
+  function db(cb) {
+    try { var r = indexedDB.open('rp-mitnahme', 1); r.onupgradeneeded = function () { r.result.createObjectStore('f'); }; r.onsuccess = function () { cb(r.result); }; r.onerror = function () { cb(null); }; } catch (e) { cb(null); }
   }
-  if (views.length) { document.documentElement.classList.add('js'); window.addEventListener('hashchange', function () { show(false); }); }
+  return {
+    ablegen: function (f, fertig) { db(function (d) { if (!d) return fertig(); try { var tx = d.transaction('f', 'readwrite'); tx.objectStore('f').put({ f: f, t: Date.now() }, 'datei'); tx.oncomplete = fertig; tx.onerror = fertig; } catch (e) { fertig(); } }); },
+    holen: function (cb) { db(function (d) { if (!d) return cb(null); try { var tx = d.transaction('f', 'readwrite'), st = tx.objectStore('f'), g = st.get('datei'); g.onsuccess = function () { var v = g.result; st.delete('datei'); cb(v && Date.now() - v.t < 600000 ? v.f : null); }; g.onerror = function () { cb(null); }; } catch (e) { cb(null); } }); }
+  };
+})();
+
+function init() {
+  /* Alte Links mit #druck usw. auf die neuen Seiten umleiten */
+  var ALT = { druck: '/3d-druck/', silikon: '/silikonteile/', design: '/konstruktion/', kontakt: '/kontakt/', impressum: '/impressum/', datenschutz: '/datenschutz/' };
+  var h0 = (location.hash || '').slice(1);
+  if (location.pathname === '/' && ALT[h0]) { location.replace(ALT[h0]); return; }
+  document.documentElement.classList.add('js');
   $$('[data-konfig]').forEach(function (r) { konfigs[r.dataset.konfig] = new Konfig(r); });
-  if (views.length) show(true);
-  /* Datei mitnehmen: von der Startseite oder zwischen Druck und Silikon */
-  $$('[data-carry]').forEach(function (a) { a.addEventListener('click', function () { var k = $('[data-konfig]', a.closest('[data-view]') || document); if (k && konfigs[k.dataset.konfig]) pending = konfigs[k.dataset.konfig].file(); }); });
+  /* Datei von einer Seite zur nächsten mitnehmen (Startseite, Druck, Silikon) */
+  var keys = Object.keys(konfigs);
+  if (keys.length) mitnahme.holen(function (f) { if (f) konfigs[keys[0]].take(f); });
+  function weiter(f, url) { mitnahme.ablegen(f, function () { location.href = url; }); }
+  $$('[data-carry]').forEach(function (a) { a.addEventListener('click', function (e) {
+    var k = keys.length ? konfigs[keys[0]].file() : null;
+    if (k) { e.preventDefault(); weiter(k, a.getAttribute('href')); }
+  }); });
+  var ZIELE = { druck: '/3d-druck/', silikon: '/silikonteile/' };
   $$('[data-startdrop]').forEach(function (z) {
-    var inp = $('input[type=file]', z), go = function (f) { pending = f; location.hash = '#' + (z.dataset.startdrop || 'druck'); };
+    var inp = $('input[type=file]', z), go = function (f) { weiter(f, ZIELE[z.dataset.startdrop] || '/3d-druck/'); };
     if (inp) inp.addEventListener('change', function () { if (inp.files[0]) go(inp.files[0]); });
     ['dragenter', 'dragover'].forEach(function (ev) { z.addEventListener(ev, function (e) { e.preventDefault(); z.classList.add('is-over'); }); });
     ['dragleave', 'drop'].forEach(function (ev) { z.addEventListener(ev, function (e) { e.preventDefault(); z.classList.remove('is-over'); }); });
     z.addEventListener('drop', function (e) { var f = e.dataTransfer && e.dataTransfer.files[0]; if (f) go(f); });
   });
+  /* Thema aus einem Dialog ins Kontaktformular übernehmen */
+  try { var th = sessionStorage.getItem('rp-thema'), sel = document.getElementById('kontakt-thema'); if (th && sel) { sel.value = th; sessionStorage.removeItem('rp-thema'); } } catch (e) {}
   /* Dialoge für die Leistungen in Vorbereitung */
   $$('[data-dialog]').forEach(function (b) { b.addEventListener('click', function () { var d = document.getElementById(b.dataset.dialog); if (d && d.showModal) d.showModal(); else if (d) d.setAttribute('open', ''); }); });
   $$('dialog').forEach(function (d) {
@@ -366,15 +391,24 @@ function init() {
   });
   /* einfache Anfrageformulare (design, Kontakt) */
   $$('form[data-anfrage]').forEach(function (f) { f.addEventListener('submit', function (e) {
-    e.preventDefault(); var v = {}; new FormData(f).forEach(function (x, k) { v[k] = x; });
-    f.classList.add('is-done'); var d = $('.a-done', f.parentNode); if (d) { d.hidden = false; d.focus(); }
-    var datei = v.datei && v.datei.name ? v.datei.name : '';
-    mailOut((v.service === 'design' ? 'Anfrage design' : 'Nachricht' + (v.thema ? ': ' + v.thema : '')) + ' von ' + v.name,
-      ['Name: ' + v.name, 'E-Mail: ' + v.email, v.thema ? 'Thema: ' + v.thema : '', '', v.text || '', '', datei ? 'Bitte die Datei ' + datei + ' an diese E-Mail anhängen.' : '']);
+    e.preventDefault();
+    var btn = $('button[type=submit]', f), d = $('.a-done', f.parentNode), fd = new FormData(f);
+    var art = (f.getAttribute('action') || '').indexOf('kontakt') > -1 ? 'kontakt' : 'anfrage';
+    btn.disabled = true; btn.dataset.text = btn.dataset.text || btn.textContent; btn.textContent = 'Wird gesendet …';
+    sende(art, fd).then(function (r) {
+      btn.disabled = false; btn.textContent = btn.dataset.text;
+      if (!d) return;
+      $('h3', d).textContent = r.ok ? 'Danke!' : 'Nicht gesendet';
+      $('p', d).textContent = r.ok ? 'Ihre Nachricht ist bei uns angekommen. Wir antworten binnen 48 Stunden.' : r.nachricht;
+      if (r.ok) { f.classList.add('is-done'); }
+      d.hidden = false; d.focus();
+    });
   }); });
   /* Formular zurücksetzen, Dialog führt zum Kontaktformular */
   $$('[data-again]').forEach(function (b) { b.addEventListener('click', function () { var d = b.closest('.a-done'), f = d && $('form', d.parentNode); if (f) { f.reset(); f.classList.remove('is-done'); d.hidden = true; } }); });
-  $$('[data-goto]').forEach(function (b) { b.addEventListener('click', function () { var d = b.closest('dialog'); if (d) d.close(); var t = document.getElementById('kontakt-thema'); if (t && b.dataset.goto) t.value = b.dataset.goto; location.hash = '#kontakt'; }); });
+  $$('[data-goto]').forEach(function (b) { b.addEventListener('click', function () { var d = b.closest('dialog'); if (d) d.close(); var t = document.getElementById('kontakt-thema'); if (t && b.dataset.goto) { t.value = b.dataset.goto; t.focus(); return; } try { sessionStorage.setItem('rp-thema', b.dataset.goto || ''); } catch (e) {} location.href = '/kontakt/'; }); });
+  /* kleine Erklärungen hinter dem Fragezeichen */
+  $$('.tip').forEach(function (b) { b.addEventListener('click', function (ev) { ev.preventDefault(); var t = document.getElementById(b.getAttribute('aria-controls')); if (!t) return; t.hidden = !t.hidden; b.setAttribute('aria-expanded', t.hidden ? 'false' : 'true'); }); });
   /* Menü am Telefon */
   $$('[data-menu]').forEach(function (b) { b.addEventListener('click', function () { var o = document.body.classList.toggle('menu-open'); b.setAttribute('aria-expanded', o ? 'true' : 'false'); }); });
   document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('nav a')) document.body.classList.remove('menu-open'); });

@@ -1,0 +1,16 @@
+<section id="v-kontakt">
+  <div class="svc-head wrap"><h1>Kontakt</h1></div>
+  <div class="contact wrap">
+    <form class="k-form" id="kontakt-form" data-anfrage action="/api/kontakt" method="post" enctype="multipart/form-data"><div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="row2">
+        <div class="field"><label for="kontakt-name">Name</label><input id="kontakt-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="kontakt-email">E-Mail</label><input id="kontakt-email" name="email" type="email" autocomplete="email" required></div>
+      </div>
+      <div class="field"><label for="kontakt-thema">Worum geht es?</label><select id="kontakt-thema" name="thema"><option>3Dprinting (3D-Druck)</option><option>silicon (Silikonteile)</option><option>design (Konstruktion)</option><option>Mehrere Services kombiniert</option><option>reconstruction</option><option>spareparts</option><option>oldtimer parts</option><option>Sonstiges</option></select></div>
+      <div class="field"><label for="kontakt-text">Nachricht</label><textarea id="kontakt-text" name="text" required></textarea></div>
+      <div class="field"><label for="kontakt-datei">Datei oder Foto</label><input id="kontakt-datei" name="datei" type="file"></div>
+      <div class="k-send"><button class="btn" type="submit">Senden</button><p class="small"><a href="/datenschutz/">Datenschutz</a></p></div>
+    </form>
+    <div class="a-done" tabindex="-1" role="status" hidden><h3>Danke!</h3><p>Ihre Nachricht ist bei uns angekommen.</p><button type="button" class="btn quiet" data-again>Weitere Nachricht</button></div>
+  </div>
+</section>

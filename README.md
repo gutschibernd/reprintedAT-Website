@@ -8,12 +8,16 @@ Jeder Push auf `main` deployt automatisch über Cloudflare Workers Builds.
 ```
 wrangler.jsonc      Worker-Konfiguration (Name, Assets-Ordner)
 public/             alles, was öffentlich ausgeliefert wird
-  index.html        Startseite
-  404.html          Fehlerseite
-  _headers          Sicherheits-Header
+  index.html        Startseite (erzeugt)
+  3d-druck/ silikonteile/ konstruktion/ kontakt/ impressum/ datenschutz/   Unterseiten (erzeugt)
+  sitemap.xml       erzeugt
+  app.js, *.css     Script und Stil (von Hand gepflegt)
+  robots.txt, llms.txt, 404.html, _headers
+src/seiten/         Quelle der Seiten: _rahmen.html (Kopf, Menü, Fuß) und je Seite eine Datei
+  baue.py           erzeugt public/*/index.html und sitemap.xml, Titel/Beschreibung/Schema.org stehen hier
 ```
 
-Neue Seiten, Bilder, CSS einfach in `public/` ablegen. Kein Build-Schritt nötig.
+Texte der Seiten nur in `src/seiten/` ändern, dann `python3 src/seiten/baue.py` ausführen und `public/` mit committen. Cloudflare selbst baut nichts, es liefert `public/` aus.
 
 ## Lokal ansehen
 

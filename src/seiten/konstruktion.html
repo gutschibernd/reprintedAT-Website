@@ -1,0 +1,34 @@
+<section class="svc" id="v-design">
+  <div class="svc-head wrap"><h1>design<span> by reprinted</span><small class="h1-de">Konstruktion nach Foto, Skizze oder altem Teil</small></h1>
+    <p class="lead">Aus Skizze, Foto oder altem Teil wird ein 3D-Modell. Auf Wunsch fertigen wir das Teil gleich danach, gedruckt oder in Silikon gegossen.</p></div>
+  <div class="wrap">
+    <div class="konfig anfrage">
+      <div class="k-stage k-note"><p class="k-title">Was wir brauchen</p><ul><li>wofür das Teil ist</li><li>ein Foto, eine Skizze oder Maße</li><li>wenn vorhanden: das alte Teil per Post</li></ul></div>
+      <div>
+      <form class="k-form" id="design-form" data-anfrage action="/api/anfrage" method="post" enctype="multipart/form-data"><div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <input type="hidden" name="service" value="design">
+        <div class="field"><label for="design-text">Beschreibung</label><textarea id="design-text" name="text" required></textarea></div>
+        <div class="field"><label for="design-danach">Danach fertigen?</label><select id="design-danach" name="thema"><option>Ja, als 3D-Druck</option><option>Ja, in Silikon gegossen</option><option>Nein, nur die Datei</option><option>Weiß ich noch nicht, bitte beraten</option></select></div>
+        <div class="field"><label for="design-datei">Foto, Skizze oder Zeichnung</label><input id="design-datei" name="datei" type="file" accept="image/*,.pdf,.dxf,.step,.stp,.stl"></div>
+        <div class="row2">
+          <div class="field"><label for="design-name">Name</label><input id="design-name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="design-email">E-Mail</label><input id="design-email" name="email" type="email" autocomplete="email" required></div>
+        </div>
+        <div class="k-send"><button class="btn" type="submit">Anfrage stellen</button>
+          <p class="small">Angebot binnen 48 Stunden. <a href="/datenschutz/">Datenschutz</a></p></div>
+      </form>
+      <div class="a-done" tabindex="-1" role="status" hidden><h3>Danke!</h3><p>Ihre Anfrage ist bei uns angekommen.</p><button type="button" class="btn quiet" data-again>Weitere Anfrage</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="svc-info wrap"><h2>Was Sie bekommen</h2>
+    <table class="facts"><tbody><tr><th scope="row">Ergebnis</th><td>STEP-Datei und STL für den Druck</td></tr><tr><th scope="row">Zeichnung</th><td>als PDF, wenn Sie eine brauchen</td></tr><tr><th scope="row">Preis</th><td>Fixpreis im Angebot, vor Beginn der Arbeit</td></tr><tr><th scope="row">Rechte</th><td>Die Datei gehört Ihnen</td></tr><tr><th scope="row">Fertigung</th><td>auf Wunsch gleich bei uns</td></tr></tbody></table>
+  </div>
+  <div class="faq wrap"><h2>Häufige Fragen</h2>
+    <details><summary>Was brauchen Sie von mir?</summary><p>Wofür das Teil ist, ein Foto mit Lineal oder Maßband daneben, eine Skizze oder die wichtigsten Maße. Wenn Sie das alte Teil haben, schicken Sie es per Post, dann messen wir es selbst aus.</p></details>
+    <details><summary>Was bekomme ich?</summary><p>Eine STEP-Datei, die sich in jedem CAD-Programm weiter bearbeiten lässt, und eine STL-Datei für den Druck. Auf Wunsch eine Zeichnung als PDF. Die Dateien gehören Ihnen.</p></details>
+    <details><summary>Kann ich das Teil gleich fertigen lassen?</summary><p>Ja. Wählen Sie im Formular, ob danach gedruckt oder gegossen werden soll. Sie bekommen ein Angebot für Konstruktion und Fertigung zusammen.</p></details>
+    <details><summary>Was kostet eine Konstruktion?</summary><p>Das hängt vom Teil ab. Sie bekommen binnen 48 Stunden einen Fixpreis, bevor wir anfangen.</p></details>
+    <details><summary>Geht das auch für Ersatzteile, die es nicht mehr zu kaufen gibt?</summary><p>Ja, das ist der häufigste Fall: Drehknöpfe, Griffe, Clips, Abdeckungen und Halter, bei denen der Hersteller nichts mehr liefert.</p></details>
+  </div>
+</section>
