@@ -5,7 +5,7 @@
 // Spam-Schutz ohne Tracker und ohne Drittanbieter: Herkunftsprüfung, verstecktes Feld,
 // Mindest-Ausfüllzeit und eine Begrenzung pro IP-Adresse. Es wird nichts gespeichert.
 
-const ZIEL = 'reprintedAT@proton.me';
+const ZIEL = 'reprintedat@proton.me'; // klein geschrieben, so wie in Cloudflare bestätigt
 const ABSENDER = { email: 'formular@reprinted.at', name: 'reprinted.at Formular' };
 const ERLAUBTE_HERKUNFT = ['https://reprinted.at', 'https://www.reprinted.at'];
 const MAX_DATEI = 20 * 1024 * 1024; // 20 MB, Cloudflare erlaubt 25 MiB je E-Mail
