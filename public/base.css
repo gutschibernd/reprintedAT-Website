@@ -143,3 +143,5 @@ dialog .d-body{display:grid;gap:14px;margin-bottom:26px}
 .rise{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--d,0ms)}
 .rise.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rise{opacity:1;transform:none;transition:none}.btn,.opt span{transition:none}}
+
+.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}

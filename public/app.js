@@ -310,28 +310,43 @@ function Konfig(root) {
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (!mesh) { say('Bitte zuerst eine 3D-Datei hochladen oder das Beispielteil laden.'); drop.scrollIntoView({ block: 'center' }); return; }
-    var f = values();
-    $('[data-zusammen]', root).textContent = mesh.name + ', ' + (f.stueck || 1) + ' Stück, ' + $('[data-preis]', root).textContent + '. Antwort an ' + f.email + '.';
-    root.classList.add('is-done'); $('.k-done', root).focus();
+    var f = values(), btn = $('button[type=submit]', form);
     var opt = function (n) { var el = form.querySelector('[name=' + n + ']:checked'); return el ? el.parentNode.querySelector('strong').textContent : f[n]; };
-    mailOut('Anfrage ' + (kind === 'silikon' ? 'silicon' : '3Dprinting') + ': ' + (file ? file.name : mesh.name), [
-      'Name: ' + f.name, 'E-Mail: ' + f.email, '',
-      'Datei: ' + (file ? file.name : mesh.name) + ' (' + $('[data-masse]', root).textContent + ')',
-      kind === 'silikon' ? 'Härte: ' + opt('haerte') : 'Werkstoff: ' + opt('material') + ', Schichthöhe: ' + opt('qualitaet') + ', Füllung: ' + opt('fuellung'),
-      'Farbe: ' + f.farbe, 'Stückzahl: ' + (f.stueck || 1), 'Richtpreis: ' + $('[data-preis]', root).textContent, '',
-      f.notiz ? 'Anmerkung: ' + f.notiz : '', '', 'Bitte die 3D-Datei an diese E-Mail anhängen.']);
+    var service = kind === 'silikon' ? 'silicon' : '3Dprinting', modell = (file ? file.name : mesh.name) + ' (' + $('[data-masse]', root).textContent + ')';
+    var fd = new FormData();
+    fd.append('service', service); fd.append('name', f.name || ''); fd.append('email', f.email || '');
+    fd.append('modell', modell); fd.append('richtpreis', $('[data-preis]', root).textContent);
+    if (kind === 'silikon') fd.append('haerte', opt('haerte'));
+    else { fd.append('material', opt('material')); fd.append('qualitaet', opt('qualitaet')); fd.append('fuellung', opt('fuellung')); }
+    fd.append('farbe', f.farbe || ''); fd.append('stueck', f.stueck || 1); fd.append('notiz', f.notiz || ''); fd.append('website', f.website || '');
+    if (file) fd.append('datei', file, file.name);
+    btn.disabled = true; say('Wird gesendet …');
+    sende('anfrage', fd).then(function (r) {
+      btn.disabled = false;
+      if (!r.ok) { say(r.nachricht); return; }
+      say('');
+      $('[data-zusammen]', root).textContent = modell + ', ' + (f.stueck || 1) + ' Stück, ' + $('[data-preis]', root).textContent + '. Wir antworten binnen 48 Stunden an ' + f.email + '.';
+      $('[data-status]', root).textContent = 'Gesendet.';
+      root.classList.add('is-done'); $('.k-done', root).focus();
+    });
   });
   price();
 }
 
 
-/* Anfrage als E-Mail: öffnet das Mailprogramm mit fertigem Text, solange es keinen Server-Endpunkt gibt */
-function mailOut(subject, lines) {
-  var to = document.documentElement.dataset.mail;
-  if (!to) return;
-  var body = lines.filter(function (l) { return l != null && l !== ''; }).join('\n');
-  window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+/* Formular an den Worker schicken (/api/kontakt, /api/anfrage). Antwort: { ok, nachricht } */
+var T0 = Date.now();
+function sende(art, fd) {
+  fd.append('t', T0);
+  return fetch('/api/' + art, { method: 'POST', body: fd, headers: { Accept: 'application/json' } })
+    .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+    .catch(function () { return { ok: false }; })
+    .then(function (j) {
+      if (!j || !j.nachricht) j = { ok: false, nachricht: 'Senden hat nicht geklappt. Bitte schreiben Sie uns an ' + document.documentElement.dataset.mail + '.' };
+      return j;
+    });
 }
+
 function init() {
   /* Ansichten */
   var views = $$('[data-view]'), base = document.title;
@@ -366,11 +381,18 @@ function init() {
   });
   /* einfache Anfrageformulare (design, Kontakt) */
   $$('form[data-anfrage]').forEach(function (f) { f.addEventListener('submit', function (e) {
-    e.preventDefault(); var v = {}; new FormData(f).forEach(function (x, k) { v[k] = x; });
-    f.classList.add('is-done'); var d = $('.a-done', f.parentNode); if (d) { d.hidden = false; d.focus(); }
-    var datei = v.datei && v.datei.name ? v.datei.name : '';
-    mailOut((v.service === 'design' ? 'Anfrage design' : 'Nachricht' + (v.thema ? ': ' + v.thema : '')) + ' von ' + v.name,
-      ['Name: ' + v.name, 'E-Mail: ' + v.email, v.thema ? 'Thema: ' + v.thema : '', '', v.text || '', '', datei ? 'Bitte die Datei ' + datei + ' an diese E-Mail anhängen.' : '']);
+    e.preventDefault();
+    var btn = $('button[type=submit]', f), d = $('.a-done', f.parentNode), fd = new FormData(f);
+    var art = (f.getAttribute('action') || '').indexOf('kontakt') > -1 ? 'kontakt' : 'anfrage';
+    btn.disabled = true; btn.dataset.text = btn.dataset.text || btn.textContent; btn.textContent = 'Wird gesendet …';
+    sende(art, fd).then(function (r) {
+      btn.disabled = false; btn.textContent = btn.dataset.text;
+      if (!d) return;
+      $('h3', d).textContent = r.ok ? 'Danke!' : 'Nicht gesendet';
+      $('p', d).textContent = r.ok ? 'Ihre Nachricht ist bei uns angekommen. Wir antworten binnen 48 Stunden.' : r.nachricht;
+      if (r.ok) { f.classList.add('is-done'); }
+      d.hidden = false; d.focus();
+    });
   }); });
   /* Formular zurücksetzen, Dialog führt zum Kontaktformular */
   $$('[data-again]').forEach(function (b) { b.addEventListener('click', function () { var d = b.closest('.a-done'), f = d && $('form', d.parentNode); if (f) { f.reset(); f.classList.remove('is-done'); d.hidden = true; } }); });
