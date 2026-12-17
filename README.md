@@ -28,3 +28,10 @@ npx wrangler dev
 - Deploy command: `npx wrangler deploy`
 - Root directory: `/`
 - Production branch: `main`
+
+## Quelle der Seite
+
+Die Dateien in `public/` (index.html, app.js, base.css, style.css, fonts/, favicon.svg, 404.html, robots.txt, sitemap.xml)
+werden aus den Bauskripten in der Projektablage erzeugt (RP-01-304, `src/build_d.py`). Alle Seiten liegen in
+`index.html` und werden per Anker aufgerufen (`/#druck`, `/#silikon`, `/#design`, `/#kontakt`, `/#impressum`, `/#datenschutz`).
+Anfragen öffnen vorerst das E-Mail-Programm mit fertigem Text an reprintedAT@proton.me; ein Formular-Endpunkt im Worker folgt.

@@ -1,38 +1,264 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-mail="reprintedAT@proton.me">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>reprinted – bald online</title>
-  <meta name="description" content="reprinted – bald online.">
-  <style>
-    :root { color-scheme: light dark; --fg: #1b1b1b; --bg: #f6f4ef; --muted: #6b6b6b; }
-    @media (prefers-color-scheme: dark) { :root { --fg: #eeeae2; --bg: #161616; --muted: #9a9a9a; } }
-    * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--fg);
-           font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.5; }
-    main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 8vh 7vw; }
-    h1 { font-size: clamp(3rem, 11vw, 8rem); letter-spacing: -0.04em; margin: 0; line-height: 0.95; }
-    p.lead { font-size: clamp(1.1rem, 2.5vw, 1.5rem); color: var(--muted); margin: 1.2rem 0 0; }
-    footer { padding: 2rem 7vw; font-size: 0.85rem; color: var(--muted); }
-    footer h2 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 0.5rem; color: var(--fg); }
-    a { color: inherit; }
-  </style>
+<meta charset="utf-8">
+<title>reprinted</title>
+<meta name="description" content="3D-Druck, Silikonteile und Konstruktion ab einem Stück. Datei hochladen, Richtpreis sehen, Angebot in 48 Stunden.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://reprinted.at/">
+<meta property="og:title" content="reprinted">
+<meta property="og:description" content="3D-Druck, Silikonteile und Konstruktion ab einem Stück. Datei hochladen, Richtpreis sehen, Angebot in 48 Stunden.">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
-    <h1>reprinted</h1>
-    <p class="lead">Bald online.</p>
-  </main>
-  <footer id="impressum">
-    <h2>Impressum</h2>
-    <p>
-      Florian Dorighi und Bernd Gutschi GesbR<br>
-      Antoniensteig 5a, 9500 Villach, Österreich<br>
-      E-Mail: <a href="mailto:reprintedAT@proton.me">reprintedAT@proton.me</a><br>
-      Umsatzsteuerbefreit aufgrund der Kleinunternehmerregelung (§ 6 Abs. 1 Z 27 UStG).
-    </p>
-    <p>Diese Seite verwendet keine Cookies, keine Tracker und lädt keine Inhalte von Drittanbietern.</p>
-  </footer>
+<header class="top">
+  <a class="logo" href="#start" aria-label="reprinted, zur Startseite"><svg viewBox="0 0 28 24" aria-hidden="true"><rect x="0" y="0" width="15" height="4.5" rx="2.25" fill="#d6001c"/><rect x="0" y="6.5" width="24" height="4.5" rx="2.25" fill="currentColor"/><rect x="3" y="13" width="25" height="4.5" rx="2.25" fill="currentColor"/><rect x="1" y="19.5" width="26" height="4.5" rx="2.25" fill="currentColor"/></svg>reprinted</a>
+  <button class="menu-btn" type="button" data-menu aria-expanded="false">Menü</button>
+  <nav aria-label="Hauptmenü"><a href="#druck">3Dprinting</a><a href="#silikon">silicon</a><a href="#design">design</a><a href="#kontakt">Kontakt</a><a class="btn" href="#druck">Richtpreis berechnen</a></nav>
+</header>
+<main id="main">
+
+<section class="view" id="v-start" data-view>
+  <div class="hero" data-startdrop="druck">
+    <h1 class="wm"><span class="wm-t">reprinted</span></h1>
+    <div class="hero-row wrap">
+      <p class="lead">3D-Druck, Silikonteile und Konstruktion ab einem Stück.</p>
+      <div class="hero-act">
+        <label class="btn"><input class="vh" type="file" accept=".stl,.step,.stp,.obj,.3mf">3D-Datei hochladen</label>
+        <span class="small">oder Datei auf diese Seite ziehen</span>
+      </div>
+    </div>
+  </div>
+  <div class="services wrap">
+    <h2>Unsere Services</h2>
+    <div class="tiles">
+      <a class="tile" href="#druck" data-rise style="--d:0ms">
+        <span class="t-name">3Dprinting<span> by reprinted</span></span>
+        <span class="t-say">Sie haben eine 3D-Datei und brauchen das Teil aus Kunststoff.</span>
+        <dl class="t-facts"><div><dt>Werkstoffe</dt><dd>PLA, PETG, ASA, TPU</dd></div><div><dt>Größe</dt><dd>bis 350 mm, größer in Segmenten</dd></div></dl>
+        <span class="t-go">Richtpreis berechnen</span>
+      </a>
+      <a class="tile" href="#silikon" data-rise style="--d:70ms">
+        <span class="t-name">silicon<span> by reprinted</span></span>
+        <span class="t-say">Sie brauchen ein weiches, dichtes oder dehnbares Teil.</span>
+        <dl class="t-facts"><div><dt>Härte</dt><dd>Shore A 20 bis 60</dd></div><div><dt>Größe</dt><dd>bis ca. 300 mm</dd></div></dl>
+        <span class="t-go">Richtpreis berechnen</span>
+      </a>
+      <a class="tile" href="#design" data-rise style="--d:140ms">
+        <span class="t-name">design<span> by reprinted</span></span>
+        <span class="t-say">Sie haben keine Datei, nur eine Skizze, ein Foto oder das alte Teil.</span>
+        <dl class="t-facts"><div><dt>Sie schicken</dt><dd>Skizze, Foto, Maße oder Musterteil</dd></div><div><dt>Sie bekommen</dt><dd>STEP und STL</dd></div></dl>
+        <span class="t-go">Teil beschreiben</span>
+      </a></div><div class="soon-row">
+      <button type="button" class="soon" data-dialog="d-reconstruction"><span class="s-name">reconstruction<span> by reprinted</span></span><span class="s-say">Fotos vom Teil hochladen, 3D-Modell zurückbekommen.</span><span class="s-tag">bald</span></button>
+      <button type="button" class="soon" data-dialog="d-spareparts"><span class="s-name">spareparts<span> by reprinted</span></span><span class="s-say">Nachgefertigte Ersatzteile zum direkten Bestellen.</span><span class="s-tag">bald</span></button>
+      <button type="button" class="soon" data-dialog="d-oldtimer"><span class="s-name">oldtimer parts<span> by reprinted</span></span><span class="s-say">Kunststoff- und Gummiteile für klassische Fahrzeuge.</span><span class="s-tag">bald</span></button></div>
+  </div>
+  <div class="band">
+    <div class="wrap">
+      <h2>So läuft eine Anfrage</h2>
+      <ol class="timeline"><li data-rise style="--d:0ms"><span class="tl-when">Jetzt</span><span class="tl-dot" aria-hidden="true"></span><strong>Datei hochladen</strong><p>Der Richtpreis steht sofort da.</p></li><li data-rise style="--d:90ms"><span class="tl-when">Jetzt</span><span class="tl-dot" aria-hidden="true"></span><strong>Anfrage stellen</strong><p>Name, E-Mail, ein Klick.</p></li><li data-rise style="--d:180ms"><span class="tl-when">binnen 48 Stunden</span><span class="tl-dot" aria-hidden="true"></span><strong>Angebot</strong><p>Mit Fixpreis und Liefertermin.</p></li><li data-rise style="--d:270ms"><span class="tl-when">nach Ihrer Zusage</span><span class="tl-dot" aria-hidden="true"></span><strong>Fertigung</strong><p>Ab einem Stück.</p></li><li data-rise style="--d:360ms"><span class="tl-when">zum Liefertermin</span><span class="tl-dot" aria-hidden="true"></span><strong>Ihr Teil</strong><p>Per Post oder zur Abholung.</p></li></ol>
+    </div>
+  </div>
+</section>
+
+<section class="view svc" id="v-druck" data-view data-title="3Dprinting by reprinted">
+  <div class="svc-head wrap"><h1>3Dprinting<span> by reprinted</span></h1>
+    <p class="lead">Datei hochladen, Richtpreis sehen, Angebot in 48 Stunden.</p></div>
+  <div class="wrap">
+  <div class="konfig" data-konfig="druck">
+    <div class="k-stage" data-drop>
+      <canvas class="k-canvas" tabindex="0" role="img" aria-label="3D-Vorschau Ihres Teils. Drehen mit Maus, Finger oder Pfeiltasten."></canvas>
+      <div class="k-empty">
+        <p class="k-title">3D-Datei hierher ziehen</p>
+        <p class="k-actions"><label class="btn"><input class="vh" type="file" id="druck-datei" accept=".stl,.step,.stp,.obj,.3mf" aria-describedby="druck-hint">Datei auswählen</label>
+          <button type="button" class="textbtn" data-demo>Beispielteil laden</button></p>
+        <p class="small" id="druck-hint">STL, STEP, OBJ oder 3MF</p>
+      </div>
+      <p class="k-file"><strong data-datei></strong><span data-masse></span><button type="button" class="textbtn" data-neu>Andere Datei</button></p>
+    </div>
+    <form class="k-form" id="druck-form">
+      <p class="k-msg" data-msg role="status" hidden></p>
+      <fieldset><legend>Werkstoff</legend><div class="opts">
+        <label class="opt"><input class="vh" type="radio" name="material" value="pla" checked><span><strong>PLA</strong><small>Gehäuse, Halter, Modelle</small></span></label><label class="opt"><input class="vh" type="radio" name="material" value="petg"><span><strong>PETG</strong><small>zäh, für Teile im Einsatz</small></span></label>
+        <label class="opt"><input class="vh" type="radio" name="material" value="asa"><span><strong>ASA</strong><small>wetterfest, für draußen</small></span></label><label class="opt"><input class="vh" type="radio" name="material" value="tpu"><span><strong>TPU</strong><small>biegsam wie Gummi</small></span></label></div></fieldset>
+      <fieldset><legend>Schichthöhe</legend><div class="opts">
+        <label class="opt"><input class="vh" type="radio" name="qualitaet" value="fein"><span><strong>0,12 mm</strong><small>feine Oberfläche</small></span></label><label class="opt"><input class="vh" type="radio" name="qualitaet" value="standard" checked><span><strong>0,20 mm</strong><small>für die meisten Teile</small></span></label><label class="opt"><input class="vh" type="radio" name="qualitaet" value="schnell"><span><strong>0,28 mm</strong><small>schnell und günstig</small></span></label></div></fieldset>
+      <fieldset><legend>Füllung</legend><div class="opts">
+        <label class="opt"><input class="vh" type="radio" name="fuellung" value="15"><span><strong>15 %</strong><small>leicht</small></span></label><label class="opt"><input class="vh" type="radio" name="fuellung" value="30" checked><span><strong>30 %</strong><small>belastbar</small></span></label><label class="opt"><input class="vh" type="radio" name="fuellung" value="60"><span><strong>60 %</strong><small>stark belastet</small></span></label><label class="opt"><input class="vh" type="radio" name="fuellung" value="100"><span><strong>100 %</strong><small>massiv</small></span></label></div></fieldset>
+      <div class="row2">
+        <div class="field"><label for="druck-farbe">Farbe</label><select id="druck-farbe" name="farbe"><option>Schwarz</option><option>Weiß</option><option>Grau</option><option>Andere Farbe, bitte anfragen</option></select></div>
+        <div class="field"><label for="druck-stueck">Stückzahl</label><input id="druck-stueck" name="stueck" type="number" inputmode="numeric" min="1" max="500" value="1"></div>
+      </div>
+      <div class="k-price" aria-live="polite"><span>Richtpreis</span><output data-preis for="druck-stueck">Richtpreis nach dem Hochladen</output><span class="small" data-detail></span></div>
+      <div class="row2">
+        <div class="field"><label for="druck-name">Name</label><input id="druck-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="druck-email">E-Mail</label><input id="druck-email" name="email" type="email" autocomplete="email" required></div>
+      </div>
+      <div class="field"><label for="druck-notiz">Anmerkung (wofür ist das Teil, was muss es aushalten?)</label><textarea id="druck-notiz" name="notiz"></textarea></div>
+      <div class="k-send">
+        <button class="btn" type="submit">Anfrage stellen</button>
+        <p>Angebot binnen 48 Stunden. Bis Sie zusagen, ist nichts bestellt.</p>
+        <p class="small"><a href="#datenschutz">Datenschutz</a> · <a href="#silikon" data-carry>Lieber aus Silikon gießen?</a></p>
+      </div>
+    </form>
+    <div class="k-done" tabindex="-1">
+      <h3>Anfrage erfasst</h3>
+      <p data-zusammen></p>
+      <p class="small">Prototyp: Es wurde nichts gesendet.</p>
+      <button type="button" class="btn quiet" data-neu>Weiteres Teil anfragen</button>
+    </div>
+  </div></div>
+  <div class="svc-info wrap"><h2>Technische Daten</h2>
+    <table class="facts"><tbody><tr><th scope="row">Verfahren</th><td>FDM, Schmelzschichtung</td></tr><tr><th scope="row">Größe</th><td>bis 350 mm, größere Teile in Segmenten</td></tr><tr><th scope="row">Werkstoffe</th><td>PLA, PETG, ASA, TPU, weitere auf Anfrage</td></tr><tr><th scope="row">Schichthöhe</th><td>0,12 bis 0,28 mm</td></tr><tr><th scope="row">Stückzahl</th><td>ab 1 Stück bis zur Kleinserie</td></tr><tr><th scope="row">Dateien</th><td>STL, STEP, OBJ, 3MF</td></tr><tr><th scope="row">Lieferung</th><td>Versand in Österreich und der EU, Abholung in Villach</td></tr></tbody></table>
+  </div>
+</section>
+
+<section class="view svc" id="v-silikon" data-view data-title="silicon by reprinted">
+  <div class="svc-head wrap"><h1>silicon<span> by reprinted</span></h1>
+    <p class="lead">Silikonteile, gegossen in gedruckten Formen. Die Form bleibt bei uns, Nachbestellungen kosten nur den Guss.</p></div>
+  <div class="wrap">
+  <div class="konfig" data-konfig="silikon">
+    <div class="k-stage" data-drop>
+      <canvas class="k-canvas" tabindex="0" role="img" aria-label="3D-Vorschau Ihres Teils. Drehen mit Maus, Finger oder Pfeiltasten."></canvas>
+      <div class="k-empty">
+        <p class="k-title">3D-Datei hierher ziehen</p>
+        <p class="k-actions"><label class="btn"><input class="vh" type="file" id="silikon-datei" accept=".stl,.step,.stp,.obj,.3mf" aria-describedby="silikon-hint">Datei auswählen</label>
+          <button type="button" class="textbtn" data-demo>Beispielteil laden</button></p>
+        <p class="small" id="silikon-hint">STL, STEP, OBJ oder 3MF</p>
+      </div>
+      <p class="k-file"><strong data-datei></strong><span data-masse></span><button type="button" class="textbtn" data-neu>Andere Datei</button></p>
+    </div>
+    <form class="k-form" id="silikon-form">
+      <p class="k-msg" data-msg role="status" hidden></p>
+      <fieldset><legend>Härte</legend><div class="opts">
+        <label class="opt"><input class="vh" type="radio" name="haerte" value="20"><span><strong>Shore A 20</strong><small>sehr weich, dehnbar</small></span></label><label class="opt"><input class="vh" type="radio" name="haerte" value="40" checked><span><strong>Shore A 40</strong><small>wie ein Radiergummi</small></span></label><label class="opt"><input class="vh" type="radio" name="haerte" value="60"><span><strong>Shore A 60</strong><small>fest, formstabil</small></span></label></div></fieldset>
+      <div class="row2">
+        <div class="field"><label for="silikon-farbe">Farbe</label><select id="silikon-farbe" name="farbe"><option>Transluzent</option><option>Schwarz</option><option>Weiß</option><option>Rot</option><option>Andere Farbe, bitte anfragen</option></select></div>
+        <div class="field"><label for="silikon-stueck">Stückzahl</label><input id="silikon-stueck" name="stueck" type="number" inputmode="numeric" min="1" max="200" value="1"></div>
+      </div>
+      <div class="k-price" aria-live="polite"><span>Richtpreis</span><output data-preis for="silikon-stueck">Richtpreis nach dem Hochladen</output><span class="small" data-detail></span></div>
+      <div class="row2">
+        <div class="field"><label for="silikon-name">Name</label><input id="silikon-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="silikon-email">E-Mail</label><input id="silikon-email" name="email" type="email" autocomplete="email" required></div>
+      </div>
+      <div class="field"><label for="silikon-notiz">Anmerkung (wofür ist das Teil, was muss es aushalten?)</label><textarea id="silikon-notiz" name="notiz"></textarea></div>
+      <div class="k-send">
+        <button class="btn" type="submit">Anfrage stellen</button>
+        <p>Angebot binnen 48 Stunden. Bis Sie zusagen, ist nichts bestellt.</p>
+        <p class="small"><a href="#datenschutz">Datenschutz</a> · <a href="#druck" data-carry>Lieber drucken?</a></p>
+      </div>
+    </form>
+    <div class="k-done" tabindex="-1">
+      <h3>Anfrage erfasst</h3>
+      <p data-zusammen></p>
+      <p class="small">Prototyp: Es wurde nichts gesendet.</p>
+      <button type="button" class="btn quiet" data-neu>Weiteres Teil anfragen</button>
+    </div>
+  </div></div>
+  <div class="svc-info wrap"><h2>Technische Daten</h2>
+    <table class="facts"><tbody><tr><th scope="row">Verfahren</th><td>Guss in gedruckten Formen</td></tr><tr><th scope="row">Härte</th><td>Shore A 20 bis 60</td></tr><tr><th scope="row">Farben</th><td>transluzent, schwarz, weiß, eingefärbt nach Wunsch</td></tr><tr><th scope="row">Größe</th><td>bis ca. 300 mm, größer auf Anfrage</td></tr><tr><th scope="row">Stückzahl</th><td>ab 1 Stück bis zur Kleinserie</td></tr><tr><th scope="row">Dateien</th><td>STL, STEP, OBJ, 3MF</td></tr><tr><th scope="row">Lieferung</th><td>Versand in Österreich und der EU, Abholung in Villach</td></tr></tbody></table>
+  </div>
+</section>
+
+<section class="view svc" id="v-design" data-view data-title="design by reprinted">
+  <div class="svc-head wrap"><h1>design<span> by reprinted</span></h1>
+    <p class="lead">Aus Skizze, Foto oder altem Teil wird ein 3D-Modell, das sich drucken oder gießen lässt.</p></div>
+  <div class="wrap">
+    <div class="konfig anfrage">
+      <div class="k-stage k-note"><p class="k-title">Was wir brauchen</p><ul><li>wofür das Teil ist</li><li>ein Foto, eine Skizze oder Maße</li><li>wenn vorhanden: das alte Teil per Post</li></ul></div>
+      <div>
+      <form class="k-form" id="design-form" data-anfrage action="/api/anfrage" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="service" value="design">
+        <div class="field"><label for="design-text">Beschreibung</label><textarea id="design-text" name="text" required></textarea></div>
+        <div class="field"><label for="design-datei">Foto, Skizze oder Zeichnung</label><input id="design-datei" name="datei" type="file" accept="image/*,.pdf,.dxf,.step,.stp,.stl"></div>
+        <div class="row2">
+          <div class="field"><label for="design-name">Name</label><input id="design-name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="design-email">E-Mail</label><input id="design-email" name="email" type="email" autocomplete="email" required></div>
+        </div>
+        <div class="k-send"><button class="btn" type="submit">Anfrage stellen</button>
+          <p class="small">Angebot binnen 48 Stunden. <a href="#datenschutz">Datenschutz</a></p></div>
+      </form>
+      <div class="a-done" tabindex="-1" hidden><h3>Fast geschafft</h3><p>Ihr E-Mail-Programm hat sich mit der fertigen Anfrage geöffnet. Bitte dort absenden und Ihr Foto oder Ihre Skizze anhängen.</p><button type="button" class="btn quiet" data-again>Weitere Anfrage</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="svc-info wrap"><h2>Was Sie bekommen</h2>
+    <table class="facts"><tbody><tr><th scope="row">Ergebnis</th><td>STEP-Datei und STL für den Druck</td></tr><tr><th scope="row">Zeichnung</th><td>als PDF, wenn Sie eine brauchen</td></tr><tr><th scope="row">Preis</th><td>Fixpreis im Angebot, vor Beginn der Arbeit</td></tr><tr><th scope="row">Rechte</th><td>Die Datei gehört Ihnen</td></tr><tr><th scope="row">Fertigung</th><td>auf Wunsch gleich bei uns</td></tr></tbody></table>
+  </div>
+</section>
+
+<section class="view" id="v-kontakt" data-view data-title="Kontakt">
+  <div class="svc-head wrap"><h1>Kontakt</h1></div>
+  <div class="contact wrap">
+    <form class="k-form" id="kontakt-form" data-anfrage action="/api/kontakt" method="post" enctype="multipart/form-data">
+      <div class="row2">
+        <div class="field"><label for="kontakt-name">Name</label><input id="kontakt-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="kontakt-email">E-Mail</label><input id="kontakt-email" name="email" type="email" autocomplete="email" required></div>
+      </div>
+      <div class="field"><label for="kontakt-thema">Worum geht es?</label><select id="kontakt-thema" name="thema"><option>3Dprinting</option><option>silicon</option><option>design</option><option>reconstruction</option><option>spareparts</option><option>oldtimer parts</option><option>Sonstiges</option></select></div>
+      <div class="field"><label for="kontakt-text">Nachricht</label><textarea id="kontakt-text" name="text" required></textarea></div>
+      <div class="field"><label for="kontakt-datei">Datei oder Foto</label><input id="kontakt-datei" name="datei" type="file"></div>
+      <div class="k-send"><button class="btn" type="submit">Senden</button><p class="small"><a href="#datenschutz">Datenschutz</a></p></div>
+    </form>
+    <div class="a-done" tabindex="-1" hidden><h3>Fast geschafft</h3><p>Ihr E-Mail-Programm hat sich mit der fertigen Nachricht geöffnet. Bitte dort absenden.</p><button type="button" class="btn quiet" data-again>Weitere Nachricht</button></div>
+  </div>
+</section>
+
+<section class="view" id="v-impressum" data-view data-title="Impressum">
+  <div class="legal wrap">
+    <h1>Impressum</h1>
+    <div class="prose">
+      <p>Florian Dorighi und Bernd Gutschi GesbR<br>Gesellschafter: Florian Dorighi, Bernd Gutschi<br>Antoniensteig 5a, 9500 Villach, Österreich<br>E-Mail: <a href="mailto:reprintedAT@proton.me">reprintedAT@proton.me</a></p>
+      <h2>Unternehmensgegenstand</h2>
+      <p>Konstruktion und Fertigung von Bauteilen im 3D-Druck und im Silikonguss.</p>
+      <p>Gewerbe: [Gewerbewortlaut]<br>Gewerbebehörde: [Magistrat der Stadt Villach]<br>Kammer: Wirtschaftskammer Kärnten<br>Rechtsvorschrift: Gewerbeordnung, <a href="https://www.ris.bka.gv.at">www.ris.bka.gv.at</a></p>
+      <h2>Umsatzsteuer</h2>
+      <p>Kleinunternehmer nach § 6 Abs. 1 Z 27 UStG, daher keine Umsatzsteuer.</p>
+      <h2>Offenlegung nach § 25 Mediengesetz</h2>
+      <p>Medieninhaber: Florian Dorighi und Bernd Gutschi GesbR, Villach. Gegenstand: Information über die Leistungen von reprinted.</p>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-datenschutz" data-view data-title="Datenschutz">
+  <div class="legal wrap">
+    <h1>Datenschutz</h1>
+    <div class="prose">
+      <p>Keine Cookies, keine Analyse-Werkzeuge, keine Dienste Dritter. Schriften und Skripte liegen auf unserem Server.</p>
+      <h2>Verantwortlich</h2>
+      <p>Florian Dorighi und Bernd Gutschi GesbR, Antoniensteig 5a, 9500 Villach, <a href="mailto:reprintedAT@proton.me">reprintedAT@proton.me</a></p>
+      <h2>Aufruf der Website</h2>
+      <p>Die Website wird über Cloudflare, Inc., 101 Townsend St., San Francisco, USA ausgeliefert. Cloudflare verarbeitet dabei Ihre IP-Adresse und technische Angaben zur Anfrage, um die Seite auszuliefern und Angriffe abzuwehren (Art. 6 Abs. 1 lit. f DSGVO). Cloudflare ist nach dem EU-US Data Privacy Framework zertifiziert. Wir selbst speichern keine Zugriffsprotokolle.</p>
+      <h2>Richtpreis</h2>
+      <p>Der Richtpreis wird in Ihrem Browser berechnet. Ihre 3D-Datei verlässt dabei Ihr Gerät nicht.</p>
+      <h2>Anfragen und Kontaktformular</h2>
+      <p>Anfragen und Nachrichten schicken Sie uns per E-Mail: Das Formular öffnet Ihr E-Mail-Programm mit dem fertigen Text. Wir erhalten Name, E-Mail-Adresse, Ihre Nachricht und angehängte Dateien und verwenden sie für Angebot und Auftrag (Art. 6 Abs. 1 lit. b DSGVO). Wir geben sie nicht weiter. Ohne Auftrag löschen wir sie nach [6] Monaten, Auftragsunterlagen nach sieben Jahren (§ 132 BAO).</p>
+      <h2>E-Mail</h2>
+      <p>Unser Postfach liegt bei der Proton AG, Schweiz. Für die Schweiz gilt ein Angemessenheitsbeschluss der EU-Kommission.</p>
+      <h2>Ihre Rechte</h2>
+      <p>Auskunft, Berichtigung, Löschung, Einschränkung, Widerspruch und Datenübertragbarkeit. Eine E-Mail an uns genügt. Beschwerden: Österreichische Datenschutzbehörde, <a href="https://www.dsb.gv.at">www.dsb.gv.at</a>.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <nav class="foot-grid wrap" aria-label="Fußzeile">
+    <div class="f-col"><a href="#druck">3Dprinting</a><a href="#silikon">silicon</a><a href="#design">design</a></div>
+    <div class="f-col"><button type="button" data-dialog="d-reconstruction">reconstruction</button><button type="button" data-dialog="d-spareparts">spareparts</button><button type="button" data-dialog="d-oldtimer">oldtimer parts</button></div>
+    <div class="f-col"><a href="#kontakt">Kontakt</a><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a></div>
+  </nav>
+  <p class="monument" aria-hidden="true">reprinted</p>
+</footer>
+<dialog id="d-reconstruction" aria-labelledby="d-reconstruction-t"><h2 id="d-reconstruction-t">reconstruction by reprinted</h2><div class="d-body"><p>Sie legen das Teil auf ein A4-Blatt mit Messmarken und fotografieren es von mehreren Seiten. Unsere Software misst es aus und baut daraus eine STEP-Datei, in der sich jedes Maß ändern lässt.</p><p>Kommt bald.</p></div>
+  <p class="d-act"><button type="button" class="btn" data-goto="reconstruction">Interesse melden</button><button type="button" class="textbtn" data-close>Schließen</button></p></dialog>
+<dialog id="d-spareparts" aria-labelledby="d-spareparts-t"><h2 id="d-spareparts-t">spareparts by reprinted</h2><div class="d-body"><p>Ein Katalog von Teilen, die es nicht mehr zu kaufen gibt: der Drehknopf am Herd, der Griff der Küchenschublade, der Clip am Staubsauger.</p><p>Kommt bald.</p></div>
+  <p class="d-act"><button type="button" class="btn" data-goto="spareparts">Interesse melden</button><button type="button" class="textbtn" data-close>Schließen</button></p></dialog>
+<dialog id="d-oldtimer" aria-labelledby="d-oldtimer-t"><h2 id="d-oldtimer-t">oldtimer parts by reprinted</h2><div class="d-body"><p>Dichtungen, Tüllen, Schalterknöpfe und Blenden, die kein Hersteller mehr liefert. Nachgefertigt nach Musterteil oder Originalmaßen.</p><p>Kommt bald.</p></div>
+  <p class="d-act"><button type="button" class="btn" data-goto="oldtimer parts">Interesse melden</button><button type="button" class="textbtn" data-close>Schließen</button></p></dialog>
+<script src="app.js"></script>
 </body>
 </html>
