@@ -8,7 +8,13 @@
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
   },
-  // Keine *.workers.dev-Vorschau-URLs öffentlich, nur die eigene Domain.
+  // Nur die eigene Domain, keine öffentliche *.workers.dev-Adresse und keine Vorschau-URLs.
+  "workers_dev": false,
   "preview_urls": false,
+  // Custom Domains: Cloudflare legt die DNS-Einträge und Zertifikate selbst an.
+  "routes": [
+    { "pattern": "reprinted.at", "custom_domain": true },
+    { "pattern": "www.reprinted.at", "custom_domain": true }
+  ],
   "observability": { "enabled": false }
 }
