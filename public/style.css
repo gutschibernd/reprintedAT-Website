@@ -159,3 +159,8 @@ body[data-at="start"] .foot-grid{box-shadow:inset 0 2px 0 #2a2a28} /* taste-skil
 @media (max-width:900px){
   .weg-liste,.anw-liste{grid-template-columns:1fr}
 }
+
+/* Fragezeichen mit Erklärung */
+.tip{display:inline-grid;place-items:center;width:22px;height:22px;margin-left:6px;padding:0;border:0;border-radius:50%;background:var(--surface);color:var(--ink);font:700 13px/1 var(--font-display);cursor:pointer;vertical-align:1px}
+.tip:hover,.tip[aria-expanded="true"]{background:var(--ink);color:var(--bg)}
+.tip-text{margin:4px 0 8px;max-width:60ch;color:var(--muted)}

@@ -248,7 +248,7 @@ Viewer.prototype.draw = function () {
 /* ---------- Richtpreis ---------- */
 function preisDruck(s, f) {
   var P = PREIS.druck, mat = P.material[f.material] || P.material.pla, q = P.qualitaet[f.qualitaet] || P.qualitaet.standard;
-  var fill = (+f.fuellung || 20) / 100, n = Math.max(1, +f.stueck || 1);
+  var fill = (+f.fuellung || 15) / 100, n = Math.max(1, +f.stueck || 1);
   var shell = Math.min(s.vol, s.area * P.wand), cm3 = (shell + (s.vol - shell) * fill) / 1000;
   var stueck = cm3 * mat.dichte * mat.proGramm + cm3 / q.cm3h * P.maschineProStunde + P.proStueck;
   var gesamt = Math.max(P.mindest, P.ruesten + stueck * n);
@@ -317,7 +317,7 @@ function Konfig(root) {
     fd.append('service', service); fd.append('name', f.name || ''); fd.append('email', f.email || '');
     fd.append('modell', modell); fd.append('richtpreis', $('[data-preis]', root).textContent);
     if (kind === 'silikon') fd.append('haerte', opt('haerte'));
-    else { fd.append('material', opt('material')); fd.append('qualitaet', opt('qualitaet')); fd.append('fuellung', opt('fuellung')); }
+    else { fd.append('material', opt('material')); fd.append('qualitaet', opt('qualitaet')); fd.append('fuellung', opt('fuellung') + ' (' + (f.fuellung || 15) + ' % Füllung)'); }
     fd.append('farbe', f.farbe || ''); fd.append('stueck', f.stueck || 1); fd.append('notiz', f.notiz || ''); fd.append('website', f.website || '');
     if (file) fd.append('datei', file, file.name);
     btn.disabled = true; say('Wird gesendet …');
@@ -407,6 +407,8 @@ function init() {
   /* Formular zurücksetzen, Dialog führt zum Kontaktformular */
   $$('[data-again]').forEach(function (b) { b.addEventListener('click', function () { var d = b.closest('.a-done'), f = d && $('form', d.parentNode); if (f) { f.reset(); f.classList.remove('is-done'); d.hidden = true; } }); });
   $$('[data-goto]').forEach(function (b) { b.addEventListener('click', function () { var d = b.closest('dialog'); if (d) d.close(); var t = document.getElementById('kontakt-thema'); if (t && b.dataset.goto) { t.value = b.dataset.goto; t.focus(); return; } try { sessionStorage.setItem('rp-thema', b.dataset.goto || ''); } catch (e) {} location.href = '/kontakt/'; }); });
+  /* kleine Erklärungen hinter dem Fragezeichen */
+  $$('.tip').forEach(function (b) { b.addEventListener('click', function (ev) { ev.preventDefault(); var t = document.getElementById(b.getAttribute('aria-controls')); if (!t) return; t.hidden = !t.hidden; b.setAttribute('aria-expanded', t.hidden ? 'false' : 'true'); }); });
   /* Menü am Telefon */
   $$('[data-menu]').forEach(function (b) { b.addEventListener('click', function () { var o = document.body.classList.toggle('menu-open'); b.setAttribute('aria-expanded', o ? 'true' : 'false'); }); });
   document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('nav a')) document.body.classList.remove('menu-open'); });

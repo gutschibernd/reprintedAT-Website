@@ -20,8 +20,8 @@
         <label class="opt"><input class="vh" type="radio" name="material" value="asa"><span><strong>ASA</strong><small>wetterfest, für draußen</small></span></label><label class="opt"><input class="vh" type="radio" name="material" value="tpu"><span><strong>TPU</strong><small>biegsam wie Gummi</small></span></label></div></fieldset>
       <fieldset><legend>Schichthöhe</legend><div class="opts">
         <label class="opt"><input class="vh" type="radio" name="qualitaet" value="fein"><span><strong>0,12 mm</strong><small>feine Oberfläche</small></span></label><label class="opt"><input class="vh" type="radio" name="qualitaet" value="standard" checked><span><strong>0,20 mm</strong><small>für die meisten Teile</small></span></label><label class="opt"><input class="vh" type="radio" name="qualitaet" value="schnell"><span><strong>0,28 mm</strong><small>schnell und günstig</small></span></label></div></fieldset>
-      <fieldset><legend>Füllung</legend><div class="opts">
-        <label class="opt"><input class="vh" type="radio" name="fuellung" value="15"><span><strong>15 %</strong><small>leicht</small></span></label><label class="opt"><input class="vh" type="radio" name="fuellung" value="30" checked><span><strong>30 %</strong><small>belastbar</small></span></label><label class="opt"><input class="vh" type="radio" name="fuellung" value="60"><span><strong>60 %</strong><small>stark belastet</small></span></label><label class="opt"><input class="vh" type="radio" name="fuellung" value="100"><span><strong>100 %</strong><small>massiv</small></span></label></div></fieldset>
+      <fieldset><legend>Belastung</legend><div class="opts">
+        <label class="opt"><input class="vh" type="radio" name="fuellung" value="8"><span><strong>leicht</strong><small>Deko, Modelle, Abdeckungen</small></span></label><label class="opt"><input class="vh" type="radio" name="fuellung" value="15" checked><span><strong>normal</strong><small>Halter, Griffe, Gehäuse</small></span></label><label class="opt"><input class="vh" type="radio" name="fuellung" value="25"><span><strong>schwer</strong><small>Teile unter Kraft oder Stoß</small></span></label></div></fieldset>
       <div class="row2">
         <div class="field"><label for="druck-farbe">Farbe</label><select id="druck-farbe" name="farbe"><option>Schwarz</option><option>Weiß</option><option>Grau</option><option>Andere Farbe, bitte anfragen</option></select></div>
         <div class="field"><label for="druck-stueck">Stückzahl</label><input id="druck-stueck" name="stueck" type="number" inputmode="numeric" min="1" max="500" value="1"></div>
@@ -31,7 +31,7 @@
         <div class="field"><label for="druck-name">Name</label><input id="druck-name" name="name" autocomplete="name" required></div>
         <div class="field"><label for="druck-email">E-Mail</label><input id="druck-email" name="email" type="email" autocomplete="email" required></div>
       </div>
-      <div class="field"><label for="druck-notiz">Anmerkung (wofür ist das Teil, was muss es aushalten?)</label><textarea id="druck-notiz" name="notiz"></textarea></div>
+      <div class="field"><label for="druck-notiz">Anmerkung und Sonderwünsche <button type="button" class="tip" aria-expanded="false" aria-controls="druck-tip" aria-label="Was sind Sonderwünsche?">?</button></label><p class="small tip-text" id="druck-tip" hidden>Schreiben Sie, wofür das Teil ist und was es aushalten muss. Sonderwünsche wie stärkere Füllung (60 % oder massiv), eine bestimmte Farbe oder eingesetzte Gewinde gehören auch hierher. Mehr als 25 % Füllung brauchen nur wenige Teile, sie kostet Material und Druckzeit.</p><textarea id="druck-notiz" name="notiz"></textarea></div>
       <div class="k-send">
         <button class="btn" type="submit">Anfrage stellen</button>
         <p>Angebot binnen 48 Stunden. Bis Sie zusagen, ist nichts bestellt.</p>
@@ -46,7 +46,7 @@
     </div>
   </div></div>
   <div class="svc-info wrap"><h2>Technische Daten</h2>
-    <table class="facts"><tbody><tr><th scope="row">Verfahren</th><td>FDM, Schmelzschichtung</td></tr><tr><th scope="row">Größe</th><td>bis 350 mm, größere Teile in Segmenten</td></tr><tr><th scope="row">Werkstoffe</th><td>PLA, PETG, ASA, TPU, weitere auf Anfrage</td></tr><tr><th scope="row">Schichthöhe</th><td>0,12 bis 0,28 mm</td></tr><tr><th scope="row">Stückzahl</th><td>ab 1 Stück bis zur Kleinserie</td></tr><tr><th scope="row">Dateien</th><td>STL, STEP, OBJ, 3MF</td></tr><tr><th scope="row">Lieferung</th><td>Versand in Österreich und der EU, Abholung in Villach</td></tr></tbody></table>
+    <table class="facts"><tbody><tr><th scope="row">Verfahren</th><td>FDM, Schmelzschichtung</td></tr><tr><th scope="row">Größe</th><td>bis 350 mm, größere Teile in Segmenten</td></tr><tr><th scope="row">Werkstoffe</th><td>PLA, PETG, ASA, TPU, weitere auf Anfrage</td></tr><tr><th scope="row">Füllung</th><td>8, 15 oder 25 % je nach Belastung, mehr auf Anfrage</td></tr><tr><th scope="row">Schichthöhe</th><td>0,12 bis 0,28 mm</td></tr><tr><th scope="row">Stückzahl</th><td>ab 1 Stück bis zur Kleinserie</td></tr><tr><th scope="row">Dateien</th><td>STL, STEP, OBJ, 3MF</td></tr><tr><th scope="row">Lieferung</th><td>Versand in Österreich und der EU, Abholung in Villach</td></tr></tbody></table>
   </div>
   <div class="faq wrap"><h2>Häufige Fragen</h2>
     <details><summary>Ich habe keine 3D-Datei, nur eine Idee oder das alte Teil.</summary><p>Dann konstruieren wir das Teil zuerst (<a href="/konstruktion/">design by reprinted</a>) und drucken es danach. Sie stellen eine Anfrage und bekommen ein Angebot für beides.</p></details>
