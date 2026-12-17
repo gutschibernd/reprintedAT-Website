@@ -12,7 +12,7 @@
   },
   // E-Mail-Versand der Formulare, nur an das eigene Postfach erlaubt
   "send_email": [
-    { "name": "EMAIL", "allowed_destination_addresses": ["reprintedAT@proton.me"] }
+    { "name": "EMAIL", "allowed_destination_addresses": ["reprintedat@proton.me"] }
   ],
   // Begrenzung: höchstens 5 Formulare pro Minute und IP-Adresse
   "ratelimits": [
