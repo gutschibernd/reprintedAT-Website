@@ -152,7 +152,7 @@
       </div>
       <p class="k-file"><strong data-datei></strong><span data-masse></span><button type="button" class="textbtn" data-neu>Andere Datei</button></p>
     </div>
-    <form class="k-form" id="druck-form">
+    <form class="k-form" id="druck-form"><div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
       <p class="k-msg" data-msg role="status" hidden></p>
       <fieldset><legend>Werkstoff</legend><div class="opts">
         <label class="opt"><input class="vh" type="radio" name="material" value="pla" checked><span><strong>PLA</strong><small>Gehäuse, Halter, Modelle</small></span></label><label class="opt"><input class="vh" type="radio" name="material" value="petg"><span><strong>PETG</strong><small>zäh, für Teile im Einsatz</small></span></label>
@@ -178,9 +178,9 @@
       </div>
     </form>
     <div class="k-done" tabindex="-1">
-      <h3>Anfrage erfasst</h3>
+      <h3>Danke, Ihre Anfrage ist da</h3>
       <p data-zusammen></p>
-      <p class="small">Prototyp: Es wurde nichts gesendet.</p>
+      <p class="small" data-status></p>
       <button type="button" class="btn quiet" data-neu>Weiteres Teil anfragen</button>
     </div>
   </div></div>
@@ -204,7 +204,7 @@
       </div>
       <p class="k-file"><strong data-datei></strong><span data-masse></span><button type="button" class="textbtn" data-neu>Andere Datei</button></p>
     </div>
-    <form class="k-form" id="silikon-form">
+    <form class="k-form" id="silikon-form"><div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
       <p class="k-msg" data-msg role="status" hidden></p>
       <fieldset><legend>Härte</legend><div class="opts">
         <label class="opt"><input class="vh" type="radio" name="haerte" value="20"><span><strong>Shore A 20</strong><small>sehr weich, dehnbar</small></span></label><label class="opt"><input class="vh" type="radio" name="haerte" value="40" checked><span><strong>Shore A 40</strong><small>wie ein Radiergummi</small></span></label><label class="opt"><input class="vh" type="radio" name="haerte" value="60"><span><strong>Shore A 60</strong><small>fest, formstabil</small></span></label></div></fieldset>
@@ -225,9 +225,9 @@
       </div>
     </form>
     <div class="k-done" tabindex="-1">
-      <h3>Anfrage erfasst</h3>
+      <h3>Danke, Ihre Anfrage ist da</h3>
       <p data-zusammen></p>
-      <p class="small">Prototyp: Es wurde nichts gesendet.</p>
+      <p class="small" data-status></p>
       <button type="button" class="btn quiet" data-neu>Weiteres Teil anfragen</button>
     </div>
   </div></div>
@@ -243,7 +243,7 @@
     <div class="konfig anfrage">
       <div class="k-stage k-note"><p class="k-title">Was wir brauchen</p><ul><li>wofür das Teil ist</li><li>ein Foto, eine Skizze oder Maße</li><li>wenn vorhanden: das alte Teil per Post</li></ul></div>
       <div>
-      <form class="k-form" id="design-form" data-anfrage action="/api/anfrage" method="post" enctype="multipart/form-data">
+      <form class="k-form" id="design-form" data-anfrage action="/api/anfrage" method="post" enctype="multipart/form-data"><div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
         <input type="hidden" name="service" value="design">
         <div class="field"><label for="design-text">Beschreibung</label><textarea id="design-text" name="text" required></textarea></div>
         <div class="field"><label for="design-datei">Foto, Skizze oder Zeichnung</label><input id="design-datei" name="datei" type="file" accept="image/*,.pdf,.dxf,.step,.stp,.stl"></div>
@@ -254,7 +254,7 @@
         <div class="k-send"><button class="btn" type="submit">Anfrage stellen</button>
           <p class="small">Angebot binnen 48 Stunden. <a href="#datenschutz">Datenschutz</a></p></div>
       </form>
-      <div class="a-done" tabindex="-1" hidden><h3>Fast geschafft</h3><p>Ihr E-Mail-Programm hat sich mit der fertigen Anfrage geöffnet. Bitte dort absenden und Ihr Foto oder Ihre Skizze anhängen.</p><button type="button" class="btn quiet" data-again>Weitere Anfrage</button></div>
+      <div class="a-done" tabindex="-1" role="status" hidden><h3>Danke!</h3><p>Ihre Anfrage ist bei uns angekommen.</p><button type="button" class="btn quiet" data-again>Weitere Anfrage</button></div>
       </div>
     </div>
   </div>
@@ -266,7 +266,7 @@
 <section class="view" id="v-kontakt" data-view data-title="Kontakt">
   <div class="svc-head wrap"><h1>Kontakt</h1></div>
   <div class="contact wrap">
-    <form class="k-form" id="kontakt-form" data-anfrage action="/api/kontakt" method="post" enctype="multipart/form-data">
+    <form class="k-form" id="kontakt-form" data-anfrage action="/api/kontakt" method="post" enctype="multipart/form-data"><div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
       <div class="row2">
         <div class="field"><label for="kontakt-name">Name</label><input id="kontakt-name" name="name" autocomplete="name" required></div>
         <div class="field"><label for="kontakt-email">E-Mail</label><input id="kontakt-email" name="email" type="email" autocomplete="email" required></div>
@@ -276,7 +276,7 @@
       <div class="field"><label for="kontakt-datei">Datei oder Foto</label><input id="kontakt-datei" name="datei" type="file"></div>
       <div class="k-send"><button class="btn" type="submit">Senden</button><p class="small"><a href="#datenschutz">Datenschutz</a></p></div>
     </form>
-    <div class="a-done" tabindex="-1" hidden><h3>Fast geschafft</h3><p>Ihr E-Mail-Programm hat sich mit der fertigen Nachricht geöffnet. Bitte dort absenden.</p><button type="button" class="btn quiet" data-again>Weitere Nachricht</button></div>
+    <div class="a-done" tabindex="-1" role="status" hidden><h3>Danke!</h3><p>Ihre Nachricht ist bei uns angekommen.</p><button type="button" class="btn quiet" data-again>Weitere Nachricht</button></div>
   </div>
 </section>
 
@@ -305,9 +305,9 @@
       <h2>Aufruf der Website</h2>
       <p>Die Website wird über Cloudflare, Inc., 101 Townsend St., San Francisco, USA ausgeliefert. Cloudflare verarbeitet dabei Ihre IP-Adresse und technische Angaben zur Anfrage, um die Seite auszuliefern und Angriffe abzuwehren (Art. 6 Abs. 1 lit. f DSGVO). Cloudflare ist nach dem EU-US Data Privacy Framework zertifiziert. Wir selbst speichern keine Zugriffsprotokolle.</p>
       <h2>Richtpreis</h2>
-      <p>Der Richtpreis wird in Ihrem Browser berechnet. Ihre 3D-Datei verlässt dabei Ihr Gerät nicht.</p>
+      <p>Der Richtpreis wird in Ihrem Browser berechnet. Ihre 3D-Datei verlässt dabei Ihr Gerät nicht, erst wenn Sie die Anfrage absenden.</p>
       <h2>Anfragen und Kontaktformular</h2>
-      <p>Anfragen und Nachrichten schicken Sie uns per E-Mail: Das Formular öffnet Ihr E-Mail-Programm mit dem fertigen Text. Wir erhalten Name, E-Mail-Adresse, Ihre Nachricht und angehängte Dateien und verwenden sie für Angebot und Auftrag (Art. 6 Abs. 1 lit. b DSGVO). Wir geben sie nicht weiter. Ohne Auftrag löschen wir sie nach sechs Monaten, Auftragsunterlagen nach sieben Jahren (§ 132 BAO).</p>
+      <p>Wenn Sie ein Formular absenden, leitet Cloudflare den Inhalt samt angehängter Datei als E-Mail an unser Postfach weiter. Auf der Website wird dabei nichts gespeichert. Ihre IP-Adresse wird nur kurz verwendet, um Massenanfragen zu begrenzen. Wir erhalten Name, E-Mail-Adresse, Ihre Nachricht und angehängte Dateien und verwenden sie für Angebot und Auftrag (Art. 6 Abs. 1 lit. b DSGVO). Wir geben sie nicht weiter. Ohne Auftrag löschen wir sie nach sechs Monaten, Auftragsunterlagen nach sieben Jahren (§ 132 BAO).</p>
       <h2>E-Mail</h2>
       <p>Unser Postfach liegt bei der Proton AG, Schweiz. Für die Schweiz gilt ein Angemessenheitsbeschluss der EU-Kommission.</p>
       <h2>Ihre Rechte</h2>
