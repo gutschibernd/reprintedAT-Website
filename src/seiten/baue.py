@@ -8,13 +8,19 @@ HTML-Datei mit dem Inhalt. Aufruf aus dem Repo-Wurzelordner:
 
 Danach public/ committen. Texte nur in src/seiten/ ändern, nicht in public/.
 """
+import html as htmlmod
 import json
 import pathlib
+import re
 
 HIER = pathlib.Path(__file__).resolve().parent
 ZIEL = HIER.parent.parent / "public"
 DOMAIN = "https://reprinted.at"
-STAND = "2026-12-17"
+STAND = "2026-12-20"
+TELEFON = "+43 664 996 40 96"
+# Bestätigung der Inhaberschaft für die Google Search Console (Property https://reprinted.at/).
+# Muss auf der Startseite stehen bleiben, sonst verfällt die Bestätigung.
+GOOGLE_BESTAETIGUNG = "FInfY_BhS7cdh1ToNcsrff_ckktnxlKcfWKX1Kjz-rE"
 
 FIRMA = {
     "@type": "ProfessionalService",
@@ -24,7 +30,9 @@ FIRMA = {
     "legalName": "Florian Dorighi und Bernd Gutschi GesbR",
     "url": DOMAIN + "/",
     "logo": DOMAIN + "/favicon.svg",
+    "image": DOMAIN + "/og.png",
     "email": "reprintedAT@proton.me",
+    "telephone": TELEFON.replace(" ", ""),
     "description": "Konstruktion und Fertigung von Teilen ab einem Stück in Villach: "
                    "CAD-Konstruktion nach Foto, Skizze oder Musterteil, 3D-Druck (FDM bis 350 mm) "
                    "und Silikonguss in gedruckten Formen (Shore A 20 bis 60). Die Services lassen sich kombinieren.",
@@ -65,11 +73,11 @@ SERVICES = {
     },
 }
 
-# Datei, Pfad, Titel, Beschreibung, Menüpunkt, in Sitemap
+# Datei, Pfad, Titel, Beschreibung, in Sitemap
 SEITEN = [
-    ("start", "/", "reprinted | Konstruktion und Fertigung von Teilen ab einem Stück, Villach",
-     "Wir konstruieren und fertigen Teile ab einem Stück: CAD-Konstruktion nach Foto oder altem Teil, "
-     "3D-Druck bis 350 mm und Silikonteile. Services kombinierbar, Angebot in 48 Stunden.", True),
+    ("start", "/", "3D-Druck, Silikonteile und Konstruktion aus Österreich | reprinted",
+     "reprinted aus Villach fertigt Teile ab einem Stück: 3D-Druck, Silikonteile und CAD-Konstruktion nach Foto "
+     "oder altem Teil. Versand in Österreich und der EU, Angebot in 48 Stunden.", True),
     ("3d-druck", "/3d-druck/", "3D-Druck ab einem Stück | 3Dprinting by reprinted",
      "3D-Druck nach Ihrer Datei in PLA, PETG, ASA oder TPU, bis 350 mm. Datei hochladen, Richtpreis sofort, "
      "Angebot in 48 Stunden. Keine Datei? Wir konstruieren das Teil.", True),
@@ -82,12 +90,41 @@ SEITEN = [
     ("kontakt", "/kontakt/", "Kontakt | reprinted",
      "Schreiben Sie uns: Anfrage zu 3D-Druck, Silikonteilen, Konstruktion oder einer Kombination. "
      "Antwort binnen 48 Stunden.", True),
+    ("ersatzteil-nachfertigen", "/ersatzteil-nachfertigen/", "Ersatzteil nachfertigen lassen im 3D-Druck | reprinted",
+     "Das Ersatzteil gibt es nicht mehr zu kaufen? Wir messen das alte Teil aus, konstruieren es neu und "
+     "drucken es ab einem Stück. Foto oder Teil schicken, Fixpreis in 48 Stunden.", True),
+    ("3d-modell-erstellen-lassen", "/3d-modell-erstellen-lassen/", "3D-Modell erstellen lassen: STL und STEP | reprinted",
+     "Sie brauchen eine Datei für den 3D-Druck? Wir konstruieren Ihr Teil nach Foto, Skizze, Maßen oder Muster "
+     "und liefern STEP und STL. Fixpreis vorab, die Datei gehört Ihnen.", True),
+    ("prototyp-kleinserie", "/prototyp-kleinserie/", "Prototyp und Kleinserie im 3D-Druck | reprinted",
+     "Ein Stück zum Testen, danach die Kleinserie aus derselben Datei: 3D-Druck in PLA, PETG, ASA und TPU "
+     "oder Silikonguss. Richtpreis online, Angebot in 48 Stunden.", True),
+    ("3d-druck-villach", "/3d-druck-villach/", "3D-Druck in Villach und Kärnten, mit Abholung | reprinted",
+     "3D-Druck-Service in Villach: Datei hochladen oder Teil beschreiben, Angebot in 48 Stunden, Abholung in "
+     "Villach oder Versand in ganz Kärnten. Auch telefonisch unter +43 664 996 40 96.", True),
+    ("3d-druck-oesterreich", "/3d-druck-oesterreich/", "3D-Druck aus Österreich mit Versand in die EU | reprinted",
+     "3D-Druck, Silikonteile und Konstruktion aus Villach, per Post nach Wien, Graz, Linz, Salzburg, Innsbruck "
+     "und in die ganze EU. Ab einem Stück, Richtpreis online, Angebot in 48 Stunden.", True),
+    ("ueber-uns", "/ueber-uns/", "Über uns: Florian Dorighi und Bernd Gutschi | reprinted",
+     "reprinted sind Florian Dorighi und Bernd Gutschi aus Villach. Im Studium haben wir viel gemeinsam "
+     "3D-gedruckt, jetzt fertigen wir Teile für andere: günstig, schnell, in Österreich.", True),
+    ("faq", "/faq/", "Häufige Fragen zu 3D-Druck und Silikonteilen | reprinted",
+     "Antworten zu Ablauf, Preis, Dateien, Werkstoffen, Silikonguss, Versand und Abholung bei reprinted. "
+     "Fragen auch per Telefon unter +43 664 996 40 96.", True),
     ("impressum", "/impressum/", "Impressum | reprinted", "Impressum von reprinted.", False),
     ("datenschutz", "/datenschutz/", "Datenschutz | reprinted", "Datenschutzerklärung von reprinted.", False),
 ]
 
 
-def schema(datei, pfad, titel):
+# Fragen stehen in den Seiten als <details><summary>Frage</summary>Antwort</details>
+FRAGE = re.compile(r"<details[^>]*><summary>(.*?)</summary>(.*?)</details>", re.S)
+
+
+def klartext(s):
+    return re.sub(r"\s+", " ", htmlmod.unescape(re.sub(r"<[^>]+>", " ", s))).strip()
+
+
+def schema(datei, pfad, titel, inhalt):
     url = DOMAIN + pfad
     graph = [FIRMA] if datei == "start" else [{"@type": "ProfessionalService", "@id": FIRMA["@id"],
                                                  "name": "reprinted", "url": DOMAIN + "/"}]
@@ -98,11 +135,22 @@ def schema(datei, pfad, titel):
         s = dict(SERVICES[datei])
         graph.append({"@type": "Service", "@id": url + "#service", **s, "url": url,
                       "provider": {"@id": FIRMA["@id"]}, "areaServed": "AT"})
+    if datei == "ueber-uns":
+        graph.append({"@type": "AboutPage", "@id": url + "#seite", "url": url, "name": titel.split(" | ")[0],
+                      "inLanguage": "de-AT", "about": {"@id": FIRMA["@id"]}})
+    fragen = FRAGE.findall(inhalt)
+    if fragen:
+        graph.append({"@type": "FAQPage", "@id": url + "#fragen", "inLanguage": "de-AT", "mainEntity": [
+            {"@type": "Question", "name": klartext(f),
+             "acceptedAnswer": {"@type": "Answer", "text": klartext(a)}} for f, a in fragen]})
     if datei != "start":
         graph.append({"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "reprinted", "item": DOMAIN + "/"},
             {"@type": "ListItem", "position": 2, "name": titel.split(" | ")[0], "item": url}]})
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=2)
+
+
+KOPF_START = f'<meta name="google-site-verification" content="{GOOGLE_BESTAETIGUNG}">\n'
 
 
 def main():
@@ -112,7 +160,8 @@ def main():
         inhalt = (HIER / (datei + ".html")).read_text(encoding="utf-8")
         html = (rahmen.replace("{TITEL}", titel).replace("{OGTITEL}", titel)
                 .replace("{BESCHREIBUNG}", beschreibung).replace("{PFAD}", pfad)
-                .replace("{SEITE}", datei).replace("{SCHEMA}", schema(datei, pfad, titel))
+                .replace("{KOPF}", KOPF_START if datei == "start" else "")
+                .replace("{SEITE}", datei).replace("{SCHEMA}", schema(datei, pfad, titel, inhalt))
                 .replace("{INHALT}", inhalt.rstrip()))
         # aktuellen Menüpunkt markieren (nicht den Button)
         if pfad != "/":

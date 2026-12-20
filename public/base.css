@@ -46,7 +46,7 @@ h2{font-size:var(--step-head)}
 .top nav a:hover,.top nav a[aria-current]{text-decoration:underline}
 .top nav a.btn{padding:0 1.2em;min-height:46px;text-decoration:none}
 .menu-btn{display:none}
-@media (max-width:820px){
+@media (max-width:960px){
   .menu-btn{display:inline-flex;align-items:center;min-height:46px;padding:0 1em;background:var(--surface);color:var(--ink);border:0;border-radius:var(--radius);font-weight:600;cursor:pointer}
   .top nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;padding:8px var(--m) 28px;background:var(--bg);box-shadow:0 24px 40px rgba(0,0,0,.18)} /* taste-skill-ignore: aufgeklapptes Menü */
   .menu-open .top nav{display:flex}

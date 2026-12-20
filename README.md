@@ -10,6 +10,9 @@ wrangler.jsonc      Worker-Konfiguration (Name, Assets-Ordner)
 public/             alles, was öffentlich ausgeliefert wird
   index.html        Startseite (erzeugt)
   3d-druck/ silikonteile/ konstruktion/ kontakt/ impressum/ datenschutz/   Unterseiten (erzeugt)
+  ueber-uns/ faq/ ersatzteil-nachfertigen/ 3d-modell-erstellen-lassen/ prototyp-kleinserie/
+  3d-druck-villach/ 3d-druck-oesterreich/                                  Unterseiten (erzeugt)
+  og.png            Vorschaubild für geteilte Links (1200 × 630)
   sitemap.xml       erzeugt
   app.js, *.css     Script und Stil (von Hand gepflegt)
   robots.txt, llms.txt, 404.html, _headers

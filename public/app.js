@@ -409,6 +409,17 @@ function init() {
   $$('[data-goto]').forEach(function (b) { b.addEventListener('click', function () { var d = b.closest('dialog'); if (d) d.close(); var t = document.getElementById('kontakt-thema'); if (t && b.dataset.goto) { t.value = b.dataset.goto; t.focus(); return; } try { sessionStorage.setItem('rp-thema', b.dataset.goto || ''); } catch (e) {} location.href = '/kontakt/'; }); });
   /* kleine Erklärungen hinter dem Fragezeichen */
   $$('.tip').forEach(function (b) { b.addEventListener('click', function (ev) { ev.preventDefault(); var t = document.getElementById(b.getAttribute('aria-controls')); if (!t) return; t.hidden = !t.hidden; b.setAttribute('aria-expanded', t.hidden ? 'false' : 'true'); }); });
+  /* Häufige Fragen durchsuchen: ohne Script bleiben alle Fragen sichtbar */
+  $$('[data-faq-suche]').forEach(function (inp) {
+    var box = inp.closest('.faq'), leer = $('[data-faq-leer]', box), feld = inp.closest('.faq-suche');
+    if (feld) feld.hidden = false;
+    inp.addEventListener('input', function () {
+      var q = inp.value.trim().toLowerCase(), n = 0;
+      $$('details', box).forEach(function (d) { var ok = !q || d.textContent.toLowerCase().indexOf(q) > -1; d.hidden = !ok; if (ok) n++; });
+      $$('h2', box).forEach(function (h) { var el = h.nextElementSibling, da = false; while (el && el.tagName === 'DETAILS') { if (!el.hidden) da = true; el = el.nextElementSibling; } h.hidden = !da; });
+      if (leer) leer.hidden = n > 0;
+    });
+  });
   /* Menü am Telefon */
   $$('[data-menu]').forEach(function (b) { b.addEventListener('click', function () { var o = document.body.classList.toggle('menu-open'); b.setAttribute('aria-expanded', o ? 'true' : 'false'); }); });
   document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('nav a')) document.body.classList.remove('menu-open'); });

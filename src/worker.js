@@ -1,5 +1,6 @@
 // Worker für reprinted.at: liefert die statische Website aus und nimmt die Formulare an.
-// Nur /api/* läuft durch diesen Code (run_worker_first), alles andere kommt direkt aus public/.
+// Jede Anfrage läuft zuerst hier durch (run_worker_first): http:// und www. werden auf
+// https://reprinted.at umgeleitet, /api/* sind die Formulare, alles andere kommt aus public/.
 //
 // Anfragen gehen als E-Mail an reprintedAT@proton.me (Cloudflare Email Sending).
 // Spam-Schutz ohne Tracker und ohne Drittanbieter: Herkunftsprüfung, verstecktes Feld,
@@ -37,6 +38,20 @@ const FELDER = [
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    // Eine Adresse für Suchmaschinen: http:// und www. dauerhaft auf https://reprinted.at.
+    // Ob der Besucher über http kam, sagt Cloudflare in X-Forwarded-Proto bzw. CF-Visitor. Fehlen beide
+    // (lokal mit wrangler dev), wird nicht umgeleitet, damit keine Schleife entsteht.
+    const perHttp = request.headers.get('X-Forwarded-Proto') === 'http'
+      || (request.headers.get('CF-Visitor') || '').includes('"scheme":"http"');
+    if (url.hostname === 'www.reprinted.at' || (url.hostname === 'reprinted.at' && perHttp)) {
+      url.protocol = 'https:';
+      url.hostname = 'reprinted.at';
+      url.port = '';
+      return Response.redirect(url.toString(), 301);
+    }
+    if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
+
     const art = url.pathname.replace(/^\/api\//, '').replace(/\/$/, '');
 
     if (!(art in FORMULARE)) return antwort(404, 'Nicht gefunden.');
