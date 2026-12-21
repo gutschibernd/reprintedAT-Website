@@ -21,6 +21,8 @@ TELEFON = "+43 664 996 40 96"
 # Bestätigung der Inhaberschaft für die Google Search Console (Property https://reprinted.at/).
 # Muss auf der Startseite stehen bleiben, sonst verfällt die Bestätigung.
 GOOGLE_BESTAETIGUNG = "FInfY_BhS7cdh1ToNcsrff_ckktnxlKcfWKX1Kjz-rE"
+# Dasselbe für die Bing Webmaster Tools.
+BING_BESTAETIGUNG = "B98EEAAEBF74735168A340CC6E3A098D"
 
 FIRMA = {
     "@type": "ProfessionalService",
@@ -150,7 +152,8 @@ def schema(datei, pfad, titel, inhalt):
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=2)
 
 
-KOPF_START = f'<meta name="google-site-verification" content="{GOOGLE_BESTAETIGUNG}">\n'
+KOPF_START = (f'<meta name="google-site-verification" content="{GOOGLE_BESTAETIGUNG}">\n'
+              f'<meta name="msvalidate.01" content="{BING_BESTAETIGUNG}">\n')
 
 
 def main():
