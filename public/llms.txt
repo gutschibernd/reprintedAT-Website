@@ -46,4 +46,3 @@ Florian Dorighi und Bernd Gutschi kennen sich aus dem Studium und haben dort vie
 - [Über uns](https://reprinted.at/ueber-uns/)
 - [Häufige Fragen](https://reprinted.at/faq/): Ablauf, Preis, Dateien (STL und STEP), Werkstoffe, Silikon, Ersatzteile, Versand und Versandkosten.
 - [Kontakt](https://reprinted.at/kontakt/)
-- [Impressum](https://reprinted.at/impressum/)

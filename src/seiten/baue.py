@@ -152,6 +152,11 @@ def schema(datei, pfad, titel, inhalt):
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=2)
 
 
+# Seiten mit der Anschrift sollen nicht in Suchergebnissen erscheinen (Bernd, 2026-12-21).
+# Sie bleiben auf der Website erreichbar, Links darauf werden weiter verfolgt.
+NOINDEX = {"impressum", "datenschutz"}
+KOPF_NOINDEX = '<meta name="robots" content="noindex, follow">\n'
+
 KOPF_START = (f'<meta name="google-site-verification" content="{GOOGLE_BESTAETIGUNG}">\n'
               f'<meta name="msvalidate.01" content="{BING_BESTAETIGUNG}">\n')
 
@@ -163,7 +168,7 @@ def main():
         inhalt = (HIER / (datei + ".html")).read_text(encoding="utf-8")
         html = (rahmen.replace("{TITEL}", titel).replace("{OGTITEL}", titel)
                 .replace("{BESCHREIBUNG}", beschreibung).replace("{PFAD}", pfad)
-                .replace("{KOPF}", KOPF_START if datei == "start" else "")
+                .replace("{KOPF}", KOPF_START if datei == "start" else KOPF_NOINDEX if datei in NOINDEX else "")
                 .replace("{SEITE}", datei).replace("{SCHEMA}", schema(datei, pfad, titel, inhalt))
                 .replace("{INHALT}", inhalt.rstrip()))
         # aktuellen Menüpunkt markieren (nicht den Button)
