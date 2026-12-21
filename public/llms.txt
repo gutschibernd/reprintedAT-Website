@@ -1,6 +1,6 @@
 # reprinted
 
-> reprinted konstruiert und fertigt Teile ab einem Stück, in Villach (Kärnten, Österreich): CAD-Konstruktion nach Foto, Skizze oder altem Teil, 3D-Druck nach Datei und Silikonguss in gedruckten Formen. Die Services lassen sich kombinieren, etwa Konstruktion nach Foto und danach Druck oder Guss, mit einem Angebot für alles. Ab einem Stück, Richtpreis online, Angebot binnen 48 Stunden. Versand in Österreich und der EU, Abholung in Villach.
+> reprinted konstruiert und fertigt Teile ab einem Stück, in Villach (Kärnten, Österreich): CAD-Konstruktion nach Foto, Skizze oder altem Teil, 3D-Druck nach Datei und Silikonguss in gedruckten Formen. Die Services lassen sich kombinieren, etwa Konstruktion nach Foto und danach Druck oder Guss, mit einem Angebot für alles. Ab einem Stück, Richtpreis online, Angebot binnen 48 Stunden. Versand per Post in Österreich und der EU, üblicherweise 5,90 bis 10 € je nach Größe des Teils.
 
 Betreiber: Florian Dorighi und Bernd Gutschi GesbR, Villach. Telefon: +43 664 996 40 96. E-Mail: reprintedAT@proton.me. Website: https://reprinted.at/
 
@@ -31,19 +31,19 @@ Florian Dorighi und Bernd Gutschi kennen sich aus dem Studium und haben dort vie
 1. 3D-Datei hochladen, Richtpreis erscheint sofort (Berechnung im Browser, die Datei verlässt das Gerät nicht).
 2. Anfrage stellen.
 3. Angebot mit Fixpreis und Liefertermin binnen 48 Stunden.
-4. Fertigung nach Zusage, Versand per Post oder Abholung in Villach.
+4. Fertigung nach Zusage, Versand per Post.
 
 ## Anliegen
 
 - [Ersatzteil nachfertigen lassen](https://reprinted.at/ersatzteil-nachfertigen/): Das Teil gibt es nicht mehr zu kaufen. Altes Teil per Post oder Foto mit Lineal schicken, reprinted konstruiert und fertigt es nach.
 - [3D-Modell erstellen lassen](https://reprinted.at/3d-modell-erstellen-lassen/): Datei für den 3D-Druck nach Foto, Skizze, Maßen oder Musterteil, geliefert als STEP und STL, auch ohne Fertigung.
 - [Prototyp und Kleinserie](https://reprinted.at/prototyp-kleinserie/): ein Stück zum Testen, danach die Serie aus derselben Datei, im 3D-Druck oder Silikonguss.
-- [3D-Druck in Villach und Kärnten](https://reprinted.at/3d-druck-villach/): Fertigung in Villach, Abholung in Villach oder Versand in ganz Kärnten.
-- [3D-Druck aus Österreich mit Versand in die EU](https://reprinted.at/3d-druck-oesterreich/): Versand per Post nach Wien, Graz, Linz, Salzburg, Innsbruck, in alle Bundesländer und in jedes Land der EU.
+- [3D-Druck in Villach und Kärnten](https://reprinted.at/3d-druck-villach/): Fertigung in Villach, Versand in ganz Kärnten.
+- [3D-Druck aus Österreich mit Versand in die EU](https://reprinted.at/3d-druck-oesterreich/): Versand per Post nach Wien, Graz, Linz, Salzburg, Innsbruck, in alle Bundesländer und in die EU.
 
 ## Seiten
 
 - [Über uns](https://reprinted.at/ueber-uns/)
-- [Häufige Fragen](https://reprinted.at/faq/): Ablauf, Preis, Dateien (STL und STEP), Werkstoffe und Hitze, Silikon, Ersatzteile, Versand und Abholung.
+- [Häufige Fragen](https://reprinted.at/faq/): Ablauf, Preis, Dateien (STL und STEP), Werkstoffe, Silikon, Ersatzteile, Versand und Versandkosten.
 - [Kontakt](https://reprinted.at/kontakt/)
 - [Impressum](https://reprinted.at/impressum/)

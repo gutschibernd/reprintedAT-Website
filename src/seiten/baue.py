@@ -16,7 +16,7 @@ import re
 HIER = pathlib.Path(__file__).resolve().parent
 ZIEL = HIER.parent.parent / "public"
 DOMAIN = "https://reprinted.at"
-STAND = "2026-12-20"
+STAND = "2026-12-21"
 TELEFON = "+43 664 996 40 96"
 # Bestätigung der Inhaberschaft für die Google Search Console (Property https://reprinted.at/).
 # Muss auf der Startseite stehen bleiben, sonst verfällt die Bestätigung.
@@ -101,17 +101,17 @@ SEITEN = [
     ("prototyp-kleinserie", "/prototyp-kleinserie/", "Prototyp und Kleinserie im 3D-Druck | reprinted",
      "Ein Stück zum Testen, danach die Kleinserie aus derselben Datei: 3D-Druck in PLA, PETG, ASA und TPU "
      "oder Silikonguss. Richtpreis online, Angebot in 48 Stunden.", True),
-    ("3d-druck-villach", "/3d-druck-villach/", "3D-Druck in Villach und Kärnten, mit Abholung | reprinted",
-     "3D-Druck-Service in Villach: Datei hochladen oder Teil beschreiben, Angebot in 48 Stunden, Abholung in "
-     "Villach oder Versand in ganz Kärnten. Auch telefonisch unter +43 664 996 40 96.", True),
+    ("3d-druck-villach", "/3d-druck-villach/", "3D-Druck in Villach und Kärnten | reprinted",
+     "3D-Druck-Service aus Villach: Datei hochladen oder Teil beschreiben, Angebot in 48 Stunden, "
+     "Versand in ganz Kärnten. Auch telefonisch unter +43 664 996 40 96.", True),
     ("3d-druck-oesterreich", "/3d-druck-oesterreich/", "3D-Druck aus Österreich mit Versand in die EU | reprinted",
      "3D-Druck, Silikonteile und Konstruktion aus Villach, per Post nach Wien, Graz, Linz, Salzburg, Innsbruck "
-     "und in die ganze EU. Ab einem Stück, Richtpreis online, Angebot in 48 Stunden.", True),
+     "und in die EU. Ab einem Stück, Richtpreis online, Angebot in 48 Stunden.", True),
     ("ueber-uns", "/ueber-uns/", "Über uns: Florian Dorighi und Bernd Gutschi | reprinted",
      "reprinted sind Florian Dorighi und Bernd Gutschi aus Villach. Im Studium haben wir viel gemeinsam "
      "3D-gedruckt, jetzt fertigen wir Teile für andere: günstig, schnell, in Österreich.", True),
     ("faq", "/faq/", "Häufige Fragen zu 3D-Druck und Silikonteilen | reprinted",
-     "Antworten zu Ablauf, Preis, Dateien, Werkstoffen, Silikonguss, Versand und Abholung bei reprinted. "
+     "Antworten zu Ablauf, Preis, Dateien, Werkstoffen, Silikonguss und Versand bei reprinted. "
      "Fragen auch per Telefon unter +43 664 996 40 96.", True),
     ("impressum", "/impressum/", "Impressum | reprinted", "Impressum von reprinted.", False),
     ("datenschutz", "/datenschutz/", "Datenschutz | reprinted", "Datenschutzerklärung von reprinted.", False),
