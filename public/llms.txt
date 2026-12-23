@@ -1,48 +1,27 @@
 # reprinted
 
-> reprinted konstruiert und fertigt Teile ab einem Stück, in Villach (Kärnten, Österreich): CAD-Konstruktion nach Foto, Skizze oder altem Teil, 3D-Druck nach Datei und Silikonguss in gedruckten Formen. Die Services lassen sich kombinieren, etwa Konstruktion nach Foto und danach Druck oder Guss, mit einem Angebot für alles. Ab einem Stück, Richtpreis online, Angebot binnen 48 Stunden. Versand per Post in Österreich und der EU, üblicherweise 5,90 bis 10 € je nach Größe des Teils.
+> reprinted konstruiert und fertigt Einzelstücke und Kleinserien aus Kunststoff und Silikon, in Villach (Kärnten, Österreich): 3D-Druck nach Datei, Konstruktion nach Skizze, Foto oder Muster, Ersatzteile, Prototypen mit Elektronik und Silikonformen für Gastronomie und Hotellerie. Fertigung ab einem Stück, Preis und Liefertermin stehen im Angebot. Versand per Post in Österreich und der EU, üblicherweise 5,90 bis 10 € je nach Größe des Teils.
 
 Betreiber: Florian Dorighi und Bernd Gutschi GesbR, Villach. Telefon: +43 664 996 40 96. E-Mail: reprintedAT@proton.me. Website: https://reprinted.at/
 
-Florian Dorighi und Bernd Gutschi kennen sich aus dem Studium und haben dort viel gemeinsam 3D-gedruckt. Mit reprinted bieten sie das als Service an: Teile günstig und schnell in Österreich 3D-drucken lassen, ab einem Stück.
+## Leistungen
 
-## Services
-
-- [3Dprinting by reprinted: 3D-Druck ab einem Stück](https://reprinted.at/3d-druck/): FDM bis 350 mm, größere Teile in Segmenten. PLA, PETG, ASA, TPU, weitere auf Anfrage. Schichthöhe 0,12 bis 0,28 mm. Dateien STL, STEP, OBJ, 3MF.
-- [silicon by reprinted: Silikonteile und Gießformen ab einem Stück](https://reprinted.at/silikonteile/): Silikonguss in 3D-gedruckten Formen, Shore A 20 bis 60, bis ca. 300 mm. Transluzent, schwarz, weiß oder eingefärbt. Die Form bleibt bei reprinted, Nachbestellungen kosten nur den Guss.
-- [design by reprinted: CAD-Konstruktion](https://reprinted.at/konstruktion/): Aus Skizze, Foto, Maßen oder Musterteil wird eine STEP- und STL-Datei, auf Wunsch mit Zeichnung als PDF. Fixpreis vor Beginn, die Datei gehört dem Kunden.
-
-## Typische Anfragen
-
-- Ersatzteil, das es nicht mehr gibt (Drehknopf am Herd, Griff der Küchenschublade, Clip am Staubsauger): Konstruktion nach dem alten Teil, dann 3D-Druck.
-- Gießformen aus Silikon für Schokolade, Fondant, Seife oder Kerzen nach eigener Zeichnung, ab einer Form.
-- Dichtungen, Tüllen, Puffer aus Silikon nach Muster oder Maß.
-- Halter, Gehäuse, Adapter aus PETG, ASA oder TPU.
-- Prototyp vor der Serie, danach Kleinserie aus derselben Datei.
-
-## Angekündigt
-
-- reconstruction by reprinted: Teil auf ein A4-Blatt mit Messmarken legen, fotografieren, editierbare STEP-Datei zurückbekommen.
-- spareparts by reprinted: Katalog nachgefertigter Ersatzteile, die es nicht mehr zu kaufen gibt.
-- oldtimer parts by reprinted: Kunststoff- und Gummiteile für klassische Fahrzeuge nach Musterteil.
+- [re: drucken, 3D-Druck ab einem Stück](https://reprinted.at/3d-druck/): FDM bis 350 mm, größere Teile in Segmenten. PLA, PETG, ASA, TPU, weitere auf Anfrage. Schichthöhe 0,12 bis 0,28 mm. Dateien STL, STEP, OBJ, 3MF.
+- [re: konstruieren, Konstruktion nach Vorlage](https://reprinted.at/konstruktion/): Aus Skizze, Foto, Maßen oder Musterteil entsteht eine STEP- und STL-Datei, auf Wunsch mit Zeichnung als PDF. Die Datei gehört dem Kunden.
+- [re: ersetzen, Ersatzteile nachfertigen](https://reprinted.at/ersatzteil-nachfertigen/): Nachbau nach dem alten Teil, nach Foto mit Lineal oder nach Skizze.
+- [re: entwickeln, Prototypen und Kleinserien](https://reprinted.at/prototyp-kleinserie/): Gehäuse und Elektronik für neue Produkte, vom ersten Muster bis zur Kleinserie.
+- [re: silikon, Custom Silikonformen](https://reprinted.at/silikonteile/): Formen mit Logo oder Motiv, zum Beispiel für Eiswürfel und Butter, aus lebensmittelechtem Silikon mit Nachweis auf Anfrage. Dichtungen, Tüllen und Puffer in Shore A 20 bis 60, bis etwa 300 mm.
 
 ## Ablauf
 
-1. 3D-Datei hochladen, Richtpreis erscheint sofort (Berechnung im Browser, die Datei verlässt das Gerät nicht).
-2. Anfrage stellen.
-3. Angebot mit Fixpreis und Liefertermin binnen 48 Stunden.
-4. Fertigung nach Zusage, Versand per Post.
+1. Anfrage per E-Mail mit Datei, Skizze, Fotos oder einer Beschreibung.
+2. Angebot mit Preis und Liefertermin, oder Rückfragen.
+3. Fertigung nach Zusage, Versand per Post.
 
-## Anliegen
+## Weitere Seiten
 
-- [Ersatzteil nachfertigen lassen](https://reprinted.at/ersatzteil-nachfertigen/): Das Teil gibt es nicht mehr zu kaufen. Altes Teil per Post oder Foto mit Lineal schicken, reprinted konstruiert und fertigt es nach.
-- [3D-Modell erstellen lassen](https://reprinted.at/3d-modell-erstellen-lassen/): Datei für den 3D-Druck nach Foto, Skizze, Maßen oder Musterteil, geliefert als STEP und STL, auch ohne Fertigung.
-- [Prototyp und Kleinserie](https://reprinted.at/prototyp-kleinserie/): ein Stück zum Testen, danach die Serie aus derselben Datei, im 3D-Druck oder Silikonguss.
-- [3D-Druck in Villach und Kärnten](https://reprinted.at/3d-druck-villach/): Fertigung in Villach, Versand in ganz Kärnten.
-- [3D-Druck aus Österreich mit Versand in die EU](https://reprinted.at/3d-druck-oesterreich/): Versand per Post nach Wien, Graz, Linz, Salzburg, Innsbruck, in alle Bundesländer und in die EU.
-
-## Seiten
-
+- [3D-Modell erstellen lassen](https://reprinted.at/3d-modell-erstellen-lassen/)
+- [3D-Druck in Villach und ganz Österreich](https://reprinted.at/3d-druck-oesterreich/)
 - [Über uns](https://reprinted.at/ueber-uns/)
-- [Häufige Fragen](https://reprinted.at/faq/): Ablauf, Preis, Dateien (STL und STEP), Werkstoffe, Silikon, Ersatzteile, Versand und Versandkosten.
-- [Kontakt](https://reprinted.at/kontakt/)
+- [Häufige Fragen](https://reprinted.at/faq/)
+- [Anfrage und Kontakt](https://reprinted.at/kontakt/)
