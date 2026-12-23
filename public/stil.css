@@ -156,8 +156,9 @@ details{border-top:3px solid var(--ink)}summary{display:flex;justify-content:spa
 
 /* Textseiten */
 .schlicht{padding:clamp(24px,5vw,84px) var(--rand) var(--abstand)}.schlicht h1{max-width:14em}.schlicht>p{font-size:clamp(1.2rem,1.7vw,1.65rem);line-height:1.36;max-width:32em;margin-top:clamp(18px,2vw,32px)}.schlicht>.paar{margin-top:clamp(22px,2.4vw,38px)}
+.titelbild{margin:clamp(30px,3.6vw,60px) 0 0}.titelbild .bild{height:clamp(280px,44vw,760px)}.titelbild figcaption{margin-top:12px;font-size:15px;color:var(--matt)}
 .abschnitt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.05fr);gap:14px clamp(28px,4vw,72px);margin-top:clamp(48px,5.4vw,92px)}.abschnitt h2{font-size:clamp(1.6rem,2.3vw,2.5rem);line-height:1.06}
-.abschnitt>div{max-width:42em}.abschnitt p+p,.abschnitt p+ul,.abschnitt ul+p,.abschnitt p+dl{margin-top:1em}.abschnitt .fragenblock{max-width:none;border-bottom:3px solid var(--ink)}.abschnitt dl{display:grid;gap:10px}.abschnitt dl div{display:grid;grid-template-columns:8em 1fr;gap:14px}
+.abschnitt>div{max-width:42em}.abschnitt p+p,.abschnitt p+ul,.abschnitt ul+p,.abschnitt p+dl,.abschnitt dl+p{margin-top:1em}.abschnitt .fragenblock{max-width:none;border-bottom:3px solid var(--ink)}.abschnitt dl{display:grid;gap:10px}.abschnitt dl div{display:grid;grid-template-columns:8em 1fr;gap:14px}
 
 .fuss{background:var(--tief);color:#fff;padding:clamp(40px,4vw,70px) var(--rand) 24px;overflow:hidden;--marke:#ff4a55}
 .riesig{font-size:23.4vw;margin:0 0 .1em -.03em}

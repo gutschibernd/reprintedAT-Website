@@ -184,8 +184,8 @@ klartext = lambda s: re.sub(r'\s+', ' ', htmlmod.unescape(re.sub(r'<[^>]+>', ' '
 def schema(a, inhalt):
     url, start = DOMAIN + a['pfad'], a['pfad'] == '/'
     g = [FIRMA, {"@type": "WebSite", "@id": DOMAIN + "/#website", "url": DOMAIN + "/", "name": "reprinted", "inLanguage": "de-AT", "publisher": {"@id": FIRMA["@id"]}}] if start else [{"@type": "ProfessionalService", "@id": FIRMA["@id"], "name": "reprinted", "url": DOMAIN + "/"}]
-    if a.get('leistung') and not start:
-        g.append({"@type": "Service", "@id": url + "#service", "name": a['h1'], "serviceType": a['serviceart'], "description": a['beschreibung'], "url": url, "provider": {"@id": FIRMA["@id"]}, "areaServed": "AT"})
+    if a.get('serviceart'):
+        g.append({"@type": "Service", "@id": url + "#service", "name": a.get('h1') or klartext(re.search(r'<h1>(.*?)</h1>', inhalt)[1]), "serviceType": a['serviceart'], "description": a['beschreibung'], "url": url, "provider": {"@id": FIRMA["@id"]}, "areaServed": "AT"})
     if a['pfad'] == '/ueber-uns/':
         g.append({"@type": "AboutPage", "@id": url + "#seite", "url": url, "name": "Über uns", "inLanguage": "de-AT", "about": {"@id": FIRMA["@id"]}})
     f = FRAGE.findall(inhalt)
@@ -234,7 +234,7 @@ def seite(a, inhalt, schrift):
 <link rel="canonical" href="{DOMAIN}{a['pfad']}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="reprinted"><meta property="og:locale" content="de_AT">
 <meta property="og:url" content="{DOMAIN}{a['pfad']}"><meta property="og:title" content="{e(a['titel'])}"><meta property="og:description" content="{e(a['beschreibung'])}">
-<meta property="og:image" content="{DOMAIN}/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="{DOMAIN}{a.get('ogbild', '/og.png')}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 {schrift}
 <link rel="stylesheet" href="/stil.css">
 {'<link rel="modulepreload" href="/js/ansicht.js">' if l else ''}
@@ -294,12 +294,12 @@ def main():
         a, inhalt = lies(d); html = zusammen(seite(a, inhalt, schrift))
         z = ziel / (a['pfad'].strip('/') + '/index.html' if a['pfad'].endswith('/') else a['pfad'].strip('/')); z = ziel / 'index.html' if a['pfad'] == '/' else z
         z.parent.mkdir(parents=True, exist_ok=True); z.write_text(relativ(html, a['pfad']) if vorschau else html, encoding='utf-8')
-        if not a.get('noindex'): karte.append(a['pfad'])
+        if not a.get('noindex'): karte.append((a['pfad'], a.get('stand', STAND)))
     if vorschau:
         for o in ('bilder', 'js', 'modelle', 'schriften'): shutil.copytree(ZIEL / o, ziel / o, dirs_exist_ok=True)
         for f in ('stil.css', 'favicon.svg'): shutil.copy(ZIEL / f, ziel / f)
     else:
-        (ziel / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{DOMAIN}{p}</loc><lastmod>{STAND}</lastmod></url>\n' for p in sorted(karte)) + '</urlset>\n', encoding='utf-8')
+        (ziel / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{DOMAIN}{p}</loc><lastmod>{am}</lastmod></url>\n' for p, am in sorted(karte)) + '</urlset>\n', encoding='utf-8')
     print('gebaut:', len(list((HIER / 'seiten').glob('*.html'))), 'Seiten nach', ziel)
     pruefe_recht(ziel)
 
