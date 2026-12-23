@@ -1,0 +1,2 @@
+/* Schrift Gabarito, Strichstärken 400 bis 900, lateinische Zeichen. Liegt auf dem eigenen Server, es gibt keinen Abruf bei Google. */
+@font-face{font-family:Gabarito;font-style:normal;font-weight:400 900;font-display:swap;src:url(gabarito.woff2) format("woff2")}

@@ -6,27 +6,38 @@ Jeder Push auf `main` deployt automatisch über Cloudflare Workers Builds.
 ## Struktur
 
 ```
-wrangler.jsonc      Worker-Konfiguration (Name, Assets-Ordner)
-public/             alles, was öffentlich ausgeliefert wird
-  index.html        Startseite (erzeugt)
-  3d-druck/ silikonteile/ konstruktion/ kontakt/ impressum/ datenschutz/   Unterseiten (erzeugt)
-  ueber-uns/ faq/ ersatzteil-nachfertigen/ 3d-modell-erstellen-lassen/ prototyp-kleinserie/
-  3d-druck-villach/ 3d-druck-oesterreich/                                  Unterseiten (erzeugt)
-  og.png            Vorschaubild für geteilte Links (1200 × 630)
-  sitemap.xml       erzeugt
-  app.js, *.css     Script und Stil (von Hand gepflegt)
-  robots.txt, llms.txt, 404.html, _headers
-src/seiten/         Quelle der Seiten: _rahmen.html (Kopf, Menü, Fuß) und je Seite eine Datei
-  baue.py           erzeugt public/*/index.html und sitemap.xml, Titel/Beschreibung/Schema.org stehen hier
+wrangler.jsonc        Worker-Konfiguration (Name, Assets-Ordner, Domains)
+src/worker.js         leitet http:// und www. auf https://reprinted.at um, sonst liefert er public/ aus
+public/               alles, was öffentlich ausgeliefert wird
+  index.html, */index.html, 404.html, sitemap.xml   erzeugt, nicht von Hand ändern
+  js/ansicht.js       erzeugt (3D-Ansicht samt three.js)
+  stil.css, js/       Stil und Skripte (von Hand gepflegt)
+  bilder/ modelle/ schriften/   Bilder, 3D-Modelle und die selbst gehostete Schrift Gabarito
+  _headers, _redirects, robots.txt, llms.txt, og.png, favicon.svg
+quellen/
+  baue.py             erzeugt die Seiten, hier stehen Menü, Fußzeile, Startbild, Leistungen und Schema.org
+  seiten/             je Seite eine Datei mit Titel, Beschreibung, Adresse und Inhalt
+  skizzen.py          die gezeichneten Vorlagen im Startbild
+  js/ansicht.js       Quelle der 3D-Ansicht
+  buendle.sh          bündelt js/ansicht.js nach public/js/ansicht.js
 ```
 
-Texte der Seiten nur in `src/seiten/` ändern, dann `python3 src/seiten/baue.py` ausführen und `public/` mit committen. Cloudflare selbst baut nichts, es liefert `public/` aus.
+## Ändern
+
+Texte nur in `quellen/seiten/` und `quellen/baue.py` ändern, dann bauen und `public/` mit committen.
+Cloudflare selbst baut nichts, es liefert `public/` aus.
+
+```bash
+cd ~/Documents/GitHub/reprinted_Live_Website && python3 quellen/baue.py
+```
+
+Der Bau bricht ab, wenn eine Seite etwas von einem fremden Server lädt. Wer etwas ändert, das Daten betrifft
+(Formular, Hosting, Postfach, Speichern im Browser), ändert `quellen/seiten/datenschutz.html` im selben Schritt.
 
 ## Lokal ansehen
 
 ```bash
-cd ~/Documents/GitHub/reprinted_Live_Website
-npx wrangler dev
+cd ~/Documents/GitHub/reprinted_Live_Website && npx wrangler dev
 ```
 
 ## Cloudflare-Einstellungen (Workers Builds)
@@ -35,10 +46,8 @@ npx wrangler dev
 - Deploy command: `npx wrangler deploy`
 - Root directory: `/`
 - Production branch: `main`
+- Network Error Logging muss ausgeschaltet sein (Domain, Network), die Datenschutzerklärung nennt es nicht
 
-## Quelle der Seite
+## Anfragen
 
-Die Dateien in `public/` (index.html, app.js, base.css, style.css, fonts/, favicon.svg, 404.html, robots.txt, sitemap.xml)
-werden aus den Bauskripten in der Projektablage erzeugt (RP-01-304, `src/build_d.py`). Alle Seiten liegen in
-`index.html` und werden per Anker aufgerufen (`/#druck`, `/#silikon`, `/#design`, `/#kontakt`, `/#impressum`, `/#datenschutz`).
-Anfragen öffnen vorerst das E-Mail-Programm mit fertigem Text an reprintedAT@proton.me; ein Formular-Endpunkt im Worker folgt.
+Das Formular öffnet das E-Mail-Programm mit fertigem Text an reprintedAT@proton.me. Der Server nimmt keine Daten an.
